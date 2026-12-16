@@ -42,7 +42,7 @@ Python 3.11 or later:
 ```sh
 python -m pip install -r code/requirements-analysis.txt
 python code/reproduce_results.py            # checks data hashes, rebuilds tables, intervals and figures
-python code/plot_development_diagnostics.py # learning curves, seed, rate, trace, motion-envelope, geometry and RF figures
+python code/plot_development_diagnostics.py # learning and training curves, seed, rate, trace, motion-envelope, geometry and RF figures
 python code/generate_latex_tables.py        # writes the LaTeX tables for both reports
 python code/test_reference_implementation.py
 python code/verify_models.py               # checks the 150 models against the evaluation lock
@@ -60,6 +60,16 @@ python code/demo_tracking.py
 The reported models were trained by the original scripts in `archive/original_experiment_scripts.zip`; `train_dqn.py` uses the same settings in readable form. The original scripts keep the names and folder layout of the original project because the receipts in `data/` check them by name and hash. `python code/run_experiment.py list` shows the experiments by readable name; running one needs the original project folder (`--root`).
 
 `code/trace_episode.py` rebuilds any of the 46 traced development episodes in `data/controller_traces` (45 reproduce the recorded classical trace exactly) and replays them with saved models. Only the original universal policy was traced during development; the revised universal traces in the failure-trace figure are replays of the five locked revised models, saved in `data/controller_traces/REVISED_UNIVERSAL_REPLAYS.csv`. Nine of the ten replays reproduce the recorded validation availability exactly; glider seed 202 gives 16.7% instead of 25.0%. The replays use `code/antenna_tracking/numpy_policy.py`, which evaluates a saved Stable-Baselines3 Q-network with NumPy, so they run without PyTorch (`--sb3` uses Stable-Baselines3 instead).
+
+## Training curves
+
+The original training runs saved checkpoints but did not log the TD loss or the training return. `code/logged_training_rerun.py` repeats every training stage of the reported models (155 runs: the 150 evaluated models plus the five smooth-RSSI stages that start U0) from the same parent model, with the original environment, data, hyperparameters, exploration schedule and seed, and logs the mean TD loss, the mean training-episode return, the exploration rate and the mean maximum Q-value on 2,000 fixed probe states at 50 points per run. All 155 re-runs reproduced the saved networks exactly (identical weights), so the curves in `data/training_curves/` are the training histories of the evaluated models; each run's `.json` file records the comparison, the package versions and the hash of its curve file. The script must run inside the original project folder, because it uses the original training data and environment:
+
+```sh
+python code/logged_training_rerun.py --root /path/to/original/project --workers 4
+```
+
+The full re-run took about an hour with four workers. The curves are in Appendix C of both reports; the figure is drawn by `code/plot_development_diagnostics.py` and the summary table by `code/generate_latex_tables.py`.
 
 ## Trained models
 

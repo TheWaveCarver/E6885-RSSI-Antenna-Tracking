@@ -1,0 +1,35 @@
+{
+  "job": {
+    "id": "revised_specialists__42__Bicycle",
+    "family": "revised_specialists",
+    "seed": 42,
+    "category": "Bicycle",
+    "budget": 100000,
+    "parent": "results/new/bounded_15min_design/step89e2_targeted_universal_pilot/jobs/aerial50_lr1e5__42/checkpoint_100000.zip",
+    "reference": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__42__Bicycle/checkpoint_050000.zip",
+    "reference_sha256": "0ed3379542c7bc4182a0c6767836267dc58ee56df32471faa411570b0eba8345",
+    "compare_at": 50000,
+    "learning_rate": 3e-05,
+    "mix": 0.2,
+    "variant": "lr3e5_mix20"
+  },
+  "status": "complete",
+  "decisions": 100000,
+  "comparison_with_evaluated_model": {
+    "step": 50000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {
+    "own_category": 270,
+    "other_category": 64
+  },
+  "elapsed_s": 24.3,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "65f91b5732e5e3ef245900fc16c4e22ac436e4f3ef350f87d3fda743733ea496"
+}

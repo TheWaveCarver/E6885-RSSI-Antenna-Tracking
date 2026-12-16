@@ -1,0 +1,29 @@
+{
+  "job": {
+    "id": "alignment__7",
+    "family": "alignment",
+    "seed": 7,
+    "category": null,
+    "budget": 1500000,
+    "parent": "results/new/bounded_15min_design/step80b_82_training_campaign/models/rss__7/FINAL_MODEL.zip",
+    "reference": "results/new/bounded_15min_design/step80b_82_training_campaign/models/alignment__7/FINAL_MODEL.zip",
+    "reference_sha256": "ce38e6f0a499f0134424f269d70164c3bca61adc2cf50f951abb2b765d4c5756",
+    "compare_at": 1500000
+  },
+  "status": "complete",
+  "decisions": 1500000,
+  "comparison_with_evaluated_model": {
+    "step": 1500000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {},
+  "elapsed_s": 376.6,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "e770dd70590268ef5888ab016357f7f59012d8e2028ffd1598bd2785550e91e7"
+}

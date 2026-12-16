@@ -1,0 +1,32 @@
+{
+  "job": {
+    "id": "revised_specialists__7__Unknown",
+    "family": "revised_specialists",
+    "seed": 7,
+    "category": "Unknown",
+    "budget": 100000,
+    "parent": "results/new/bounded_15min_design/step89e2_targeted_universal_pilot/jobs/aerial50_lr1e5__7/checkpoint_100000.zip",
+    "reference": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__7__Unknown/checkpoint_010000.zip",
+    "reference_sha256": "2ccac5a978908ab8a3a91bde3b145e179503cc5e44c4df8d01625dd775d08f94",
+    "compare_at": 10000,
+    "learning_rate": 1e-05,
+    "mix": 0.0,
+    "variant": "lr1e5"
+  },
+  "status": "complete",
+  "decisions": 100000,
+  "comparison_with_evaluated_model": {
+    "step": 10000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {},
+  "elapsed_s": 24.5,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "7ad0e0d2536594ba035f91bcd5954c57c31d5e2c13551fe46771f4eee9e86847"
+}

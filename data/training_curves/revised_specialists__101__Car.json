@@ -1,0 +1,32 @@
+{
+  "job": {
+    "id": "revised_specialists__101__Car",
+    "family": "revised_specialists",
+    "seed": 101,
+    "category": "Car",
+    "budget": 100000,
+    "parent": "results/new/bounded_15min_design/step89e2_targeted_universal_pilot/jobs/aerial50_lr1e5__101/checkpoint_100000.zip",
+    "reference": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__101__Car/checkpoint_025000.zip",
+    "reference_sha256": "bc2fccfe066c0939ccc5c2661d7a28a636a4a6f38a124062cba8268a7af36091",
+    "compare_at": 25000,
+    "learning_rate": 3e-05,
+    "mix": 0.0,
+    "variant": "lr3e5"
+  },
+  "status": "complete",
+  "decisions": 100000,
+  "comparison_with_evaluated_model": {
+    "step": 25000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {},
+  "elapsed_s": 24.5,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "932e731a2fe4cc8d4162ace663c955851c5418e4579a9a205fcb480df312aaba"
+}

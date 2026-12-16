@@ -1,0 +1,32 @@
+{
+  "job": {
+    "id": "revised_specialists__202__Hot_Air_Balloon",
+    "family": "revised_specialists",
+    "seed": 202,
+    "category": "Hot Air Balloon",
+    "budget": 100000,
+    "parent": "results/new/bounded_15min_design/step89e2_targeted_universal_pilot/jobs/aerial50_lr1e5__202/checkpoint_100000.zip",
+    "reference": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__202__Hot_Air_Balloon/checkpoint_100000.zip",
+    "reference_sha256": "20407a266b3d4cead09cea6db123b0e0b08f6c7eb617e65251b75b1003eddb1c",
+    "compare_at": 100000,
+    "learning_rate": 1e-05,
+    "mix": 0.0,
+    "variant": "lr1e5"
+  },
+  "status": "complete",
+  "decisions": 100000,
+  "comparison_with_evaluated_model": {
+    "step": 100000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {},
+  "elapsed_s": 24.3,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "642e90c5541e391d67fefcb6c69fe8ab79b1dcb2ca9d0b14ceeada25d8addaab"
+}

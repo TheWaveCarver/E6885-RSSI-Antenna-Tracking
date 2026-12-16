@@ -1,0 +1,29 @@
+{
+  "job": {
+    "id": "specialists__202__Hot_Air_Balloon",
+    "family": "specialists",
+    "seed": 202,
+    "category": "Hot Air Balloon",
+    "budget": 300000,
+    "parent": "results/new/bounded_15min_design/step80b_82_training_campaign/models/alignment__202/FINAL_MODEL.zip",
+    "reference": "results/new/bounded_15min_design/step80b_82_training_campaign/models/specialists__202__Hot_Air_Balloon/FINAL_MODEL.zip",
+    "reference_sha256": "3b3445e59b450143f9b622d5a8c5d2a2c687967134d578e0290adee42ae8f1ad",
+    "compare_at": 300000
+  },
+  "status": "complete",
+  "decisions": 300000,
+  "comparison_with_evaluated_model": {
+    "step": 300000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {},
+  "elapsed_s": 74.0,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "6ff2fc0c9d609553199df0ba9c2ebc02c591a74742f20d386a9dfc2ca830196f"
+}

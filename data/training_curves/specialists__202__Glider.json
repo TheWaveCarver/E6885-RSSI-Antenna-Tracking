@@ -1,0 +1,29 @@
+{
+  "job": {
+    "id": "specialists__202__Glider",
+    "family": "specialists",
+    "seed": 202,
+    "category": "Glider",
+    "budget": 300000,
+    "parent": "results/new/bounded_15min_design/step80b_82_training_campaign/models/alignment__202/FINAL_MODEL.zip",
+    "reference": "results/new/bounded_15min_design/step80b_82_training_campaign/models/specialists__202__Glider/FINAL_MODEL.zip",
+    "reference_sha256": "f100d5e696c83f50dcdab8af190371aff4c4a84614a45c0778d5d5f81f6efc07",
+    "compare_at": 300000
+  },
+  "status": "complete",
+  "decisions": 300000,
+  "comparison_with_evaluated_model": {
+    "step": 300000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {},
+  "elapsed_s": 72.9,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "671ab9879d4b5340439a750e77302297abe0f7c175759609f773ab64818a0406"
+}

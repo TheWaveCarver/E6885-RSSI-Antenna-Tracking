@@ -1,0 +1,35 @@
+{
+  "job": {
+    "id": "revised_specialists__21__Squad",
+    "family": "revised_specialists",
+    "seed": 21,
+    "category": "Squad",
+    "budget": 100000,
+    "parent": "results/new/bounded_15min_design/step89e2_targeted_universal_pilot/jobs/aerial50_lr1e5__21/checkpoint_100000.zip",
+    "reference": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__21__Squad/checkpoint_050000.zip",
+    "reference_sha256": "866577377882d5212e6bb97b32ae5604770f208f6f2b57f2788e71f2968a4db8",
+    "compare_at": 50000,
+    "learning_rate": 3e-05,
+    "mix": 0.2,
+    "variant": "lr3e5_mix20"
+  },
+  "status": "complete",
+  "decisions": 100000,
+  "comparison_with_evaluated_model": {
+    "step": 50000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {
+    "own_category": 275,
+    "other_category": 59
+  },
+  "elapsed_s": 24.4,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "6b5608338786308c6d4f78877be01d0f7e8200430fee55eab6c1580c59a24b3e"
+}

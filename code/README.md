@@ -22,7 +22,8 @@ Small modules that implement the simulation, the classical controller and the tr
 |---|---|
 | `train_dqn.py` | Train one DQN stage with the reported settings |
 | `reproduce_results.py` | Check data hashes and rebuild the report tables, bootstrap intervals, seed-level contrasts and figures |
-| `plot_development_diagnostics.py` | Learning curves, seed variation, rate dependence, failure traces, motion envelopes, geometry and RF figures |
+| `plot_development_diagnostics.py` | Learning and training curves, seed variation, rate dependence, failure traces, motion envelopes, geometry and RF figures |
+| `logged_training_rerun.py` | Re-run every training stage with TD-loss, return and Q-value logging; runs inside the original project folder and checks each re-run against the saved network |
 | `generate_latex_tables.py` | Write the LaTeX result tables into `documentation/latex/` |
 | `test_reference_implementation.py` | Compare `antenna_tracking/` with the original code |
 | `verify_models.py` | Check every model in `models/` against the hash recorded in the evaluation lock and confirm its network shape |

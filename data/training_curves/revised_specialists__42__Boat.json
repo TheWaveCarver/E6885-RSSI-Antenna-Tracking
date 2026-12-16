@@ -1,0 +1,35 @@
+{
+  "job": {
+    "id": "revised_specialists__42__Boat",
+    "family": "revised_specialists",
+    "seed": 42,
+    "category": "Boat",
+    "budget": 100000,
+    "parent": "results/new/bounded_15min_design/step89e2_targeted_universal_pilot/jobs/aerial50_lr1e5__42/checkpoint_100000.zip",
+    "reference": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__42__Boat/checkpoint_050000.zip",
+    "reference_sha256": "c1d15694ca58fc1963faa2b8e4642dd144dcd40ed17fc054abaa96e917bc078a",
+    "compare_at": 50000,
+    "learning_rate": 3e-05,
+    "mix": 0.2,
+    "variant": "lr3e5_mix20"
+  },
+  "status": "complete",
+  "decisions": 100000,
+  "comparison_with_evaluated_model": {
+    "step": 50000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {
+    "own_category": 270,
+    "other_category": 64
+  },
+  "elapsed_s": 24.2,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "258e4a4fcf38cdf11641b94fdd1e9e238befbf8cb5129fedd7e8609eb0060ded"
+}

@@ -1,0 +1,29 @@
+{
+  "job": {
+    "id": "specialists__42__Stationary",
+    "family": "specialists",
+    "seed": 42,
+    "category": "Stationary",
+    "budget": 300000,
+    "parent": "results/new/bounded_15min_design/step80b_82_training_campaign/models/alignment__42/FINAL_MODEL.zip",
+    "reference": "results/new/bounded_15min_design/step80b_82_training_campaign/models/specialists__42__Stationary/FINAL_MODEL.zip",
+    "reference_sha256": "ea13c2c3b741cec077dea4b4af41267a5a0aceacbac3ab9390605dc8954ed4a6",
+    "compare_at": 300000
+  },
+  "status": "complete",
+  "decisions": 300000,
+  "comparison_with_evaluated_model": {
+    "step": 300000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {},
+  "elapsed_s": 72.4,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "55992815fea4af8924c8f8eda43b855b195beb3bf6c0f5003c5423051a12b16e"
+}

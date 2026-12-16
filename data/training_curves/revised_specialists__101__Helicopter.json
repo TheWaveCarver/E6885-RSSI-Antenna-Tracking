@@ -1,0 +1,32 @@
+{
+  "job": {
+    "id": "revised_specialists__101__Helicopter",
+    "family": "revised_specialists",
+    "seed": 101,
+    "category": "Helicopter",
+    "budget": 100000,
+    "parent": "results/new/bounded_15min_design/step89e2_targeted_universal_pilot/jobs/aerial50_lr1e5__101/checkpoint_100000.zip",
+    "reference": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__101__Helicopter/checkpoint_100000.zip",
+    "reference_sha256": "c99bb8fbc19b2e1d47e1ce4ed9175170b44d686bfed4a7b8c6b41688e196140c",
+    "compare_at": 100000,
+    "learning_rate": 1e-05,
+    "mix": 0.0,
+    "variant": "lr1e5"
+  },
+  "status": "complete",
+  "decisions": 100000,
+  "comparison_with_evaluated_model": {
+    "step": 100000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {},
+  "elapsed_s": 24.5,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "7751c99040edb17ee2efe6b09d6c810711c00f0b01f14a1f086930682c51caa2"
+}

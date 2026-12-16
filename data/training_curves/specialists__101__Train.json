@@ -1,0 +1,29 @@
+{
+  "job": {
+    "id": "specialists__101__Train",
+    "family": "specialists",
+    "seed": 101,
+    "category": "Train",
+    "budget": 300000,
+    "parent": "results/new/bounded_15min_design/step80b_82_training_campaign/models/alignment__101/FINAL_MODEL.zip",
+    "reference": "results/new/bounded_15min_design/step80b_82_training_campaign/models/specialists__101__Train/FINAL_MODEL.zip",
+    "reference_sha256": "bad6dfb37b3f314f2b3252f640e918a3b8a2fe140b6eba33f8fe6e9423d3944a",
+    "compare_at": 300000
+  },
+  "status": "complete",
+  "decisions": 300000,
+  "comparison_with_evaluated_model": {
+    "step": 300000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {},
+  "elapsed_s": 72.8,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "5bb37e8f857a6396eb92120e879de2319965b8330504da3a9d7f8923592dff76"
+}

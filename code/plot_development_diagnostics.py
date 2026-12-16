@@ -4,6 +4,7 @@ import pandas as pd, numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import matplotlib.ticker as ticker
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 DATA_ROOT = PACKAGE_ROOT / 'data'
 FIGURE_ROOT = PACKAGE_ROOT / 'figures'
@@ -275,4 +276,43 @@ with plt.rc_context({'font.size': 7.5, 'axes.titlesize': 8, 'legend.fontsize': 7
                          '3 deg lock threshold / -110 dBm floor', 'Range (right axis)'],
                loc='outside lower center', ncols=5, frameon=False, handlelength=1.8, columnspacing=1.2)
     save(fig, 'failure_traces')
+# Training curves from the logged re-run of every training stage (code/logged_training_rerun.py).
+# Every re-run reproduced its evaluated network exactly, so these are the training histories of
+# the reported models.
+curves = pd.concat([pd.read_csv(path) for path in sorted((DATA_ROOT / 'training_curves').glob('*.csv'))])
+stages = [('rss', 'U0, stage 1\n(smooth-RSSI reward)', False), ('alignment', 'U0, stage 2\n(alignment reward)', False),
+          ('specialists', 'S0 (70 fine-tunes\nfrom U0, lr $10^{-4}$)', True), ('targeted', 'U (from U0,\nlr $10^{-5}$)', False),
+          ('revised_specialists', 'S (70 fine-tunes\nfrom U)', True)]
+metrics = [('episode_return', 'Training return\n(per episode)', 'linear'), ('td_loss', 'TD loss (Huber)', 'log'),
+           ('mean_max_q', 'Mean max Q\n(probe states)', 'linear')]
+with plt.rc_context({'font.size': 7, 'axes.titlesize': 7.2}):
+    fig, axes = plt.subplots(3, 5, figsize=(7.2, 5.3), layout='constrained', sharex='col')
+    for column, (family, title, pooled) in enumerate(stages):
+        stage = curves[curves.family == family]
+        for row, (metric, label, scale) in enumerate(metrics):
+            ax = axes[row, column]
+            if pooled:
+                summary = stage.groupby('decisions')[metric].quantile([0.25, 0.5, 0.75]).unstack()
+                x = summary.index / 1000
+                ax.fill_between(x, summary[0.25], summary[0.75], color=colors[2], alpha=0.25, lw=0)
+                ax.plot(x, summary[0.5], color=colors[2], lw=1)
+            else:
+                for _, run in stage.groupby('seed'):
+                    ax.plot(run.decisions / 1000, run[metric], color=colors[1], lw=0.7, alpha=0.8)
+            ax.set_yscale(scale)
+            if scale == 'log':
+                ax.yaxis.set_major_locator(ticker.LogLocator(base=10, subs=(1.0, 3.0)))
+                ax.yaxis.set_major_formatter(ticker.FuncFormatter(lambda value, _: f'{value:g}'))
+                ax.yaxis.set_minor_formatter(ticker.NullFormatter())
+            if family == 'targeted':
+                ax.axvline(100, color='black', ls='--', lw=0.7)
+                if row == 2:
+                    ax.text(106, 0.97, 'evaluated\nmodel', transform=ax.get_xaxis_transform(), va='top', fontsize=6.3)
+            if row == 0:
+                ax.set_title(title)
+            if column == 0:
+                ax.set_ylabel(label)
+            if row == 2:
+                ax.set_xlabel('Decisions (thousands)')
+    save(fig, 'training_curves')
 print('Supplementary plots generated.')

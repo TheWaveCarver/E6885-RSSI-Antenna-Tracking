@@ -10,6 +10,7 @@ Results from every experiment in the report. Each folder holds per-episode or pe
 | `learning_curves/`, `targeted_training/`, `stable_fine_tuning/` | Checkpoint evaluations during fine-tuning |
 | `specialist_selection/` | The selected specialist configuration and checkpoint for each category |
 | `geometry_audit/` | Range, speed and angular-rate statistics for every development path |
+| `training_curves/` | Logged re-run of every training stage (155 runs): TD loss, training return, exploration rate and mean maximum Q-value at 50 points per run (`.csv`), with each run's settings, package versions and exact-match check against the saved network (`.json`); made with `code/logged_training_rerun.py` |
 | `controller_traces/` | Per-decision traces for 46 development paths, and replays of the revised universal policy on two of them (`REVISED_UNIVERSAL_REPLAYS.csv`, made with `code/trace_episode.py`; the `.json` file lists model hashes and the match with the recorded availability) |
 | `causal_diagnostics/`, `recovery_pilot/`, `history_pilot/`, `rf_robustness_pilot/`, `mechanical_sensitivity/` | Development diagnostics listed in Appendix A of the report |
 | `glider_operating_envelope/` | The 200-path glider standoff experiment |

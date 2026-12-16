@@ -1,0 +1,35 @@
+{
+  "job": {
+    "id": "revised_specialists__101__Motorcycle",
+    "family": "revised_specialists",
+    "seed": 101,
+    "category": "Motorcycle",
+    "budget": 100000,
+    "parent": "results/new/bounded_15min_design/step89e2_targeted_universal_pilot/jobs/aerial50_lr1e5__101/checkpoint_100000.zip",
+    "reference": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__101__Motorcycle/checkpoint_050000.zip",
+    "reference_sha256": "23b5dfcd45632e0a3979c9bf21361b00e6688a120c1d0dc2d8e36610bc156a8b",
+    "compare_at": 50000,
+    "learning_rate": 3e-05,
+    "mix": 0.2,
+    "variant": "lr3e5_mix20"
+  },
+  "status": "complete",
+  "decisions": 100000,
+  "comparison_with_evaluated_model": {
+    "step": 50000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {
+    "other_category": 66,
+    "own_category": 268
+  },
+  "elapsed_s": 24.2,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "c0d75f1fb79e28783e52c712a856775cf021116cb4a6b49c2125538f315907fa"
+}

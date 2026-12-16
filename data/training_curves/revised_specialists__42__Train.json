@@ -1,0 +1,32 @@
+{
+  "job": {
+    "id": "revised_specialists__42__Train",
+    "family": "revised_specialists",
+    "seed": 42,
+    "category": "Train",
+    "budget": 100000,
+    "parent": "results/new/bounded_15min_design/step89e2_targeted_universal_pilot/jobs/aerial50_lr1e5__42/checkpoint_100000.zip",
+    "reference": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__42__Train/checkpoint_050000.zip",
+    "reference_sha256": "47cb2edca56d35a831fb96a3842f96960553718e0ea7082556a137880df6b7d0",
+    "compare_at": 50000,
+    "learning_rate": 3e-05,
+    "mix": 0.0,
+    "variant": "lr3e5"
+  },
+  "status": "complete",
+  "decisions": 100000,
+  "comparison_with_evaluated_model": {
+    "step": 50000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {},
+  "elapsed_s": 24.3,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "9d58e208fdf76f64a7fbee7e7792ccb6fc08b1e0e8eec7e8350cba7669589607"
+}

@@ -1,0 +1,35 @@
+{
+  "job": {
+    "id": "revised_specialists__42__Hiker",
+    "family": "revised_specialists",
+    "seed": 42,
+    "category": "Hiker",
+    "budget": 100000,
+    "parent": "results/new/bounded_15min_design/step89e2_targeted_universal_pilot/jobs/aerial50_lr1e5__42/checkpoint_100000.zip",
+    "reference": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__42__Hiker/checkpoint_100000.zip",
+    "reference_sha256": "4952de0fc9b4c106cef678a86a0bc5dae8335cc5ac19230eae924f74c8db5219",
+    "compare_at": 100000,
+    "learning_rate": 3e-05,
+    "mix": 0.2,
+    "variant": "lr3e5_mix20"
+  },
+  "status": "complete",
+  "decisions": 100000,
+  "comparison_with_evaluated_model": {
+    "step": 100000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {
+    "own_category": 270,
+    "other_category": 64
+  },
+  "elapsed_s": 24.1,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "b6357a2aac0453aac925ec7225e20032b1ee4e10d126021dba24cfbcf9b4a0f9"
+}

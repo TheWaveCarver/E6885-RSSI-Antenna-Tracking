@@ -1,0 +1,29 @@
+{
+  "job": {
+    "id": "specialists__7__Boat",
+    "family": "specialists",
+    "seed": 7,
+    "category": "Boat",
+    "budget": 300000,
+    "parent": "results/new/bounded_15min_design/step80b_82_training_campaign/models/alignment__7/FINAL_MODEL.zip",
+    "reference": "results/new/bounded_15min_design/step80b_82_training_campaign/models/specialists__7__Boat/FINAL_MODEL.zip",
+    "reference_sha256": "b1fcbafbde58d0e07881bf7c0d53b39db4d040ca76569d5b4f4af0c79c1a1f31",
+    "compare_at": 300000
+  },
+  "status": "complete",
+  "decisions": 300000,
+  "comparison_with_evaluated_model": {
+    "step": 300000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {},
+  "elapsed_s": 73.1,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "6a7ec9202712f320cc7a387d4efb5fc5b718649b9a1f038ff9dc347604ecfd0a"
+}

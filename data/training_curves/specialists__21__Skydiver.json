@@ -1,0 +1,29 @@
+{
+  "job": {
+    "id": "specialists__21__Skydiver",
+    "family": "specialists",
+    "seed": 21,
+    "category": "Skydiver",
+    "budget": 300000,
+    "parent": "results/new/bounded_15min_design/step80b_82_training_campaign/models/alignment__21/FINAL_MODEL.zip",
+    "reference": "results/new/bounded_15min_design/step80b_82_training_campaign/models/specialists__21__Skydiver/FINAL_MODEL.zip",
+    "reference_sha256": "efdafa49261d043f8d181de02cb0b1d21edb2fa4a7a92332752f0964f137f661",
+    "compare_at": 300000
+  },
+  "status": "complete",
+  "decisions": 300000,
+  "comparison_with_evaluated_model": {
+    "step": 300000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {},
+  "elapsed_s": 72.8,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "532f08c156a62d22d3a64984deac8d61a25af4c06a9b8145c7d4a4c183798468"
+}

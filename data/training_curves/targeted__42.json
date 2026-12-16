@@ -1,0 +1,46 @@
+{
+  "job": {
+    "id": "targeted__42",
+    "family": "targeted",
+    "seed": 42,
+    "category": null,
+    "budget": 300000,
+    "parent": "results/new/bounded_15min_design/step80b_82_training_campaign/models/alignment__42/FINAL_MODEL.zip",
+    "reference": "results/new/bounded_15min_design/step89e2_targeted_universal_pilot/jobs/aerial50_lr1e5__42/checkpoint_100000.zip",
+    "reference_sha256": "5af99c277aff476ae0c767788835da91b84d1388b4a570a06d7cbca57497aa4f",
+    "compare_at": 100000,
+    "learning_rate": 1e-05,
+    "mix": 0.5
+  },
+  "status": "complete",
+  "decisions": 300000,
+  "comparison_with_evaluated_model": {
+    "step": 100000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {
+    "Hot Air Balloon": 303,
+    "Car": 28,
+    "Glider": 268,
+    "Motorcycle": 41,
+    "Skydiver": 36,
+    "Helicopter": 26,
+    "Hiker": 42,
+    "Unknown": 41,
+    "Quadcopter": 33,
+    "Bicycle": 36,
+    "Squad": 39,
+    "Stationary": 41,
+    "Boat": 31,
+    "Train": 36
+  },
+  "elapsed_s": 73.4,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "a421d496b8b67dec70e0981f1d6e560700e11de7abc1dcf3ada07c3f21a3b66a"
+}

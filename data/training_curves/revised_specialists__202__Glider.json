@@ -1,0 +1,32 @@
+{
+  "job": {
+    "id": "revised_specialists__202__Glider",
+    "family": "revised_specialists",
+    "seed": 202,
+    "category": "Glider",
+    "budget": 100000,
+    "parent": "results/new/bounded_15min_design/step89e2_targeted_universal_pilot/jobs/aerial50_lr1e5__202/checkpoint_100000.zip",
+    "reference": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__202__Glider/checkpoint_050000.zip",
+    "reference_sha256": "a5f5f5d1f3a5b9cdd7506207a7146706f1cf59ff653309443791f903a5380ba8",
+    "compare_at": 50000,
+    "learning_rate": 3e-05,
+    "mix": 0.0,
+    "variant": "lr3e5"
+  },
+  "status": "complete",
+  "decisions": 100000,
+  "comparison_with_evaluated_model": {
+    "step": 50000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {},
+  "elapsed_s": 24.3,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "ff3cc058a7800ece3aeb7f0d411755b5e54f9b3d10c8daf36b1524d980f0a200"
+}

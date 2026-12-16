@@ -1,0 +1,29 @@
+{
+  "job": {
+    "id": "specialists__21__Helicopter",
+    "family": "specialists",
+    "seed": 21,
+    "category": "Helicopter",
+    "budget": 300000,
+    "parent": "results/new/bounded_15min_design/step80b_82_training_campaign/models/alignment__21/FINAL_MODEL.zip",
+    "reference": "results/new/bounded_15min_design/step80b_82_training_campaign/models/specialists__21__Helicopter/FINAL_MODEL.zip",
+    "reference_sha256": "7ce1eb333466d3d5c22b3a8a8d241b4fcdcb5d20110c5131a0e8c0631e523bce",
+    "compare_at": 300000
+  },
+  "status": "complete",
+  "decisions": 300000,
+  "comparison_with_evaluated_model": {
+    "step": 300000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {},
+  "elapsed_s": 74.0,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "98670c46c313927a98f64fc15343e0692cb1dbaa053098a183d1657d6e2eb7ed"
+}

@@ -1,0 +1,29 @@
+{
+  "job": {
+    "id": "specialists__21__Quadcopter",
+    "family": "specialists",
+    "seed": 21,
+    "category": "Quadcopter",
+    "budget": 300000,
+    "parent": "results/new/bounded_15min_design/step80b_82_training_campaign/models/alignment__21/FINAL_MODEL.zip",
+    "reference": "results/new/bounded_15min_design/step80b_82_training_campaign/models/specialists__21__Quadcopter/FINAL_MODEL.zip",
+    "reference_sha256": "fbb1eaa7b71f6d449e1cc023d9efa933207036df1ff60af4d10a26afe3acf696",
+    "compare_at": 300000
+  },
+  "status": "complete",
+  "decisions": 300000,
+  "comparison_with_evaluated_model": {
+    "step": 300000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {},
+  "elapsed_s": 74.0,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "e04a18f35f5cb8709bc5967834efee0e1dae101ea610c137f9d8e125868b72ba"
+}

@@ -1,5 +1,5 @@
 \section*{Appendix A: Training Settings and Development Experiments}
-All models use Stable-Baselines3 DQN \citep{sb3}. Per-update TD loss and training return were not logged; convergence and stability were judged by evaluating saved checkpoints on development paths (Figure~\ref{fig:training}).
+All models use Stable-Baselines3 DQN \citep{sb3}. The original runs did not log TD loss or training return; Appendix C gives both from a logged re-run that reproduced every saved network exactly. Checkpoints were selected by development evaluation (Figure~\ref{fig:training}).
 \begin{center}
 \captionof{table}{DQN settings.}\label{tab:hyper}
 \small
@@ -60,7 +60,20 @@ RSSI reward, then alignment reward & Alignment continuation used for all final m
 \captionof{figure}{Two development episodes. Top: pointing error of the original universal policy (U0, five seeds) and the classical controller, as recorded during development. Middle: the revised universal policy (U, five seeds), replayed from the saved models on the same trajectory and sensor-noise sequence; 9 of the 10 replays reproduce the recorded availability exactly (glider seed 202 gives 16.7\% instead of 25.0\%). Error is on a log scale with a dashed line at $3^\circ$. Bottom: measured RSSI for the median seed of each policy and the classical controller, with the $-110$ dBm floor (dashed) and target range (dotted, right axis). Titles give each controller's recorded availability on the path (seed means). Both DQN policies settle several degrees off target while RSSI stays well above the floor. The revised policy holds lock longer at the start and does not lose the balloon; at the glider's 1.6 km closest pass every controller loses the target.}\label{fig:traces}
 \end{center}
 \clearpage
-\section*{Appendix C: Steering Commands and RF Response}
+\section*{Appendix C: Training Curves}
+The original training runs saved checkpoints but logged neither TD loss nor training return. Every training stage of the reported models was therefore re-run from its saved parent with the same environment, data, hyperparameters, exploration schedule, and seed, logging the mean TD loss, the training-episode return, the exploration rate, and the mean maximum Q-value on 2,000 fixed probe states at 50 points per run. All 155 re-runs reproduced the saved networks exactly (identical weights), so Figure~\ref{fig:trainingcurves} and Table~\ref{tab:curves} are the training histories of the evaluated models.
+\begin{center}
+\includegraphics[width=\textwidth]{training_curves.pdf}
+\captionof{figure}{Training curves by stage. Lines are training seeds; for specialists, the median and interquartile range over 70 runs. The dashed line marks U's evaluated checkpoint; S's evaluated checkpoints lie at 10,000--100,000 decisions. Each point averages one-fiftieth of the run. Returns include exploratory actions: $\epsilon$ falls from 1.0 to 0.05 over the first 30\% of each U0 stage, and from 0.30 to 0.05 over the first 20\% of S0 and U or 60\% of S.}\label{fig:trainingcurves}
+\end{center}
+\begin{center}
+\captionof{table}{Training-curve summary (medians over runs). Return: first logged point $\to$ mean over the last 10\% of the run. TD loss and max Q: largest logged value $\to$ mean over the last 10\%. Identical: re-runs whose weights match the saved network.}\label{tab:curves}
+\small\input{training_curve_table}
+\end{center}
+In every stage the training return rises and then levels off. In U0's alignment stage, TD loss and Q-values overshoot while exploration is high and then settle, the usual DQN pattern. The revised universal policy stops improving near its evaluated checkpoint, but its Q-values are still falling at 300,000 decisions, so its value estimates had not fully settled. The fine-tuning collapse in Figure~\ref{fig:training}a, found by development evaluation, does not appear in these training returns, which include exploration and each run's category mix; checkpoints were therefore selected on development paths.
+
+\clearpage
+\section*{Appendix D: Steering Commands and RF Response}
 At each 3~s decision, the controller selects one relative azimuth/elevation command. There are eight directions at each of three scales and one hold command. The diagram plots the actual command coordinates, rather than equal-radius arrows. The elevation axis is expanded by a factor of two relative to azimuth to make the discrete structure easier to read.
 \begin{center}
 \input{action_space}
@@ -73,21 +86,21 @@ Figure~\ref{fig:rfresponse} shows the received-power model of Section~3.1 at thr
 \captionof{figure}{Noiseless RSSI against pointing error at three ranges. The 35 dB cap means a nearby, badly mispointed transmitter can stay above the $-110$ dBm observation floor (dashed).}\label{fig:rfresponse}
 \end{center}
 \clearpage
-\section*{Appendix D: Motion-Category Descriptor Table}
+\section*{Appendix E: Motion-Category Descriptor Table}
 Speeds are the maxima observed over the 14,000 development trajectories, not real-world vehicle limits.
 \begingroup
 \small\setlength{\tabcolsep}{4pt}
 \input{taxonomy_longtable}
 \endgroup
 \clearpage
-\section*{Appendix E: Path Atlas (1 of 2)}
+\section*{Appendix F: Path Atlas (1 of 2)}
 Three development paths per category, chosen without reference to scores and regenerated from their recorded seeds. The regenerated geometry matches the recorded values numerically (4 of 42 arrays match byte for byte); these are illustrations, not the frozen arrays.
 \begin{center}
 \includegraphics[width=\textwidth,height=.79\textheight,keepaspectratio]{motion_atlas_1.pdf}
 \captionof{figure}{Representative motion trajectories for the first seven categories.}\label{fig:atlas1}
 \end{center}
 \clearpage
-\section*{Appendix F: Path Atlas (2 of 2)}
+\section*{Appendix G: Path Atlas (2 of 2)}
 \begin{center}
 \includegraphics[width=\textwidth,height=.84\textheight,keepaspectratio]{motion_atlas_2.pdf}
 \captionof{figure}{Representative motion trajectories for the remaining seven categories.}\label{fig:atlas2}

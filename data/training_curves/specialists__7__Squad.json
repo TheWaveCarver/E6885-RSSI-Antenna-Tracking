@@ -1,0 +1,29 @@
+{
+  "job": {
+    "id": "specialists__7__Squad",
+    "family": "specialists",
+    "seed": 7,
+    "category": "Squad",
+    "budget": 300000,
+    "parent": "results/new/bounded_15min_design/step80b_82_training_campaign/models/alignment__7/FINAL_MODEL.zip",
+    "reference": "results/new/bounded_15min_design/step80b_82_training_campaign/models/specialists__7__Squad/FINAL_MODEL.zip",
+    "reference_sha256": "e8e4bea423c321d1284c520018a28495fd7118de33d7e3af9212cd8a8064e211",
+    "compare_at": 300000
+  },
+  "status": "complete",
+  "decisions": 300000,
+  "comparison_with_evaluated_model": {
+    "step": 300000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {},
+  "elapsed_s": 74.2,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "3d5bf40525630cdeaeb5df65e79f4d43eb69072dfec1f2b721d6a6e7bf34ac79"
+}

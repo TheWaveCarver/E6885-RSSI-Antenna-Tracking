@@ -44,8 +44,28 @@ seed_table = tab(['Seed', 'U0', 'S0', 'U', 'S', '$S-U$'], seed_rows)
 geometry = pd.read_csv(TABLE_ROOT / 'category_geometry.csv', index_col=0)
 geometry_table = tab(['Category', 'Min.\\ range (km)', 'Speed (m/s)', 'Az.\\ rate ($^\\circ$/s)', 'El.\\ span ($^\\circ$)', 'Near (\\%)', '$<5$ km', '$\\geq5$ km', '$\\geq10$ km', 'Matched'],
                      [[esc(name), f'{row.median_min_range_km:.1f}', f'{row.median_speed_m_s:.1f}', f'{row.median_peak_az_rate_deg_s:.2f}', f'{row.median_elevation_span_deg:.1f}', f'{row.near_share_pct:.0f}', f'{row.advantage_near_pp:+.1f}', f'{row.advantage_far_pp:+.1f}', f'{row.advantage_beyond_10km_pp:+.1f}', f'{row.advantage_range_matched_pp:+.1f}'] for name, row in geometry.iterrows()])
+# Training-curve summary from the logged re-run (data/training_curves).
+curves = pd.concat([pd.read_csv(path) for path in sorted((DATA_ROOT / 'training_curves').glob('*.csv'))])
+runs = {}
+for path in (DATA_ROOT / 'training_curves').glob('*.json'):
+    record = json.loads(path.read_text())
+    family = record['job']['family']
+    runs.setdefault(family, []).append(bool(record['comparison_with_evaluated_model'].get('identical')))
+curve_rows = []
+for family, label, budget in [('rss', 'U0, stage 1 (smooth RSSI)', '600k'), ('alignment', 'U0, stage 2 (alignment)', '1.5M'),
+                              ('specialists', 'S0 specialists', '300k'), ('targeted', 'U (evaluated at 100k)', '300k'),
+                              ('revised_specialists', 'S specialists (evaluated at 10k--100k)', '100k')]:
+    stage = curves[curves.family == family]
+    tail = stage[stage.decisions > 0.9 * stage.decisions.max()].groupby('job')
+    first_return = stage[stage.decisions == stage.decisions.min()].episode_return.median()
+    curve_rows.append([label, str(len(runs[family])), budget,
+                       f'{first_return:.0f} $\\to$ {tail.episode_return.mean().median():.0f}',
+                       f'{stage.groupby("job").td_loss.max().median():.2f} $\\to$ {tail.td_loss.mean().median():.2f}',
+                       f'{stage.groupby("job").mean_max_q.max().median():.0f} $\\to$ {tail.mean_max_q.mean().median():.0f}',
+                       f'{sum(runs[family])}/{len(runs[family])}'])
+training_curve_table = tab(['Stage', 'Runs', 'Decisions', 'Return', 'TD loss', 'Max Q', 'Identical'], curve_rows)
 for folder in (OFFICIAL_LATEX, DETAILED_LATEX):
-    for name, content in {'seed_table': seed_table, 'geometry_table': geometry_table, 'category_table': category, 'overall_table': metrics, 'contrast_table': contrast, 'glider_table': gl_table, 'full_category_table': fullcat, 'taxonomy_table': tax_table, 'selection_table': sel_table}.items():
+    for name, content in {'training_curve_table': training_curve_table, 'seed_table': seed_table, 'geometry_table': geometry_table, 'category_table': category, 'overall_table': metrics, 'contrast_table': contrast, 'glider_table': gl_table, 'full_category_table': fullcat, 'taxonomy_table': tax_table, 'selection_table': sel_table}.items():
         (folder / (name + '.tex')).write_text(content.rstrip('\n') + '\n')
 for folder in (OFFICIAL_LATEX, DETAILED_LATEX):
     taxonomy_lines = (folder / 'taxonomy_table.tex').read_text().splitlines()

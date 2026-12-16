@@ -1,0 +1,29 @@
+{
+  "job": {
+    "id": "specialists__101__Bicycle",
+    "family": "specialists",
+    "seed": 101,
+    "category": "Bicycle",
+    "budget": 300000,
+    "parent": "results/new/bounded_15min_design/step80b_82_training_campaign/models/alignment__101/FINAL_MODEL.zip",
+    "reference": "results/new/bounded_15min_design/step80b_82_training_campaign/models/specialists__101__Bicycle/FINAL_MODEL.zip",
+    "reference_sha256": "40420f87d4a365be756f0f0dfe15ae88a83cec3d84a89c84abd38b48ea0e8fa2",
+    "compare_at": 300000
+  },
+  "status": "complete",
+  "decisions": 300000,
+  "comparison_with_evaluated_model": {
+    "step": 300000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {},
+  "elapsed_s": 73.9,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "9f82463df58ca982b58651dfd84546dfdef33c8a587832327da3803288ba2eb0"
+}

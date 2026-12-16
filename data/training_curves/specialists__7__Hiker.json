@@ -1,0 +1,29 @@
+{
+  "job": {
+    "id": "specialists__7__Hiker",
+    "family": "specialists",
+    "seed": 7,
+    "category": "Hiker",
+    "budget": 300000,
+    "parent": "results/new/bounded_15min_design/step80b_82_training_campaign/models/alignment__7/FINAL_MODEL.zip",
+    "reference": "results/new/bounded_15min_design/step80b_82_training_campaign/models/specialists__7__Hiker/FINAL_MODEL.zip",
+    "reference_sha256": "878521b6c494c91a8d3295d63b90e87f04e7277702938d614bcd399e4f4fe7c0",
+    "compare_at": 300000
+  },
+  "status": "complete",
+  "decisions": 300000,
+  "comparison_with_evaluated_model": {
+    "step": 300000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {},
+  "elapsed_s": 73.6,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "b4fabfc97eeefc3e86aabb6ae4fd344ff897795d8e521009eee24a80fd5bee17"
+}

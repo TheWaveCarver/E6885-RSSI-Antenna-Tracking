@@ -1,0 +1,29 @@
+{
+  "job": {
+    "id": "specialists__202__Motorcycle",
+    "family": "specialists",
+    "seed": 202,
+    "category": "Motorcycle",
+    "budget": 300000,
+    "parent": "results/new/bounded_15min_design/step80b_82_training_campaign/models/alignment__202/FINAL_MODEL.zip",
+    "reference": "results/new/bounded_15min_design/step80b_82_training_campaign/models/specialists__202__Motorcycle/FINAL_MODEL.zip",
+    "reference_sha256": "9e6d7e43b9f2a01214ad1bf08c595c18e7768900faa933deeaff99b5f80d28b9",
+    "compare_at": 300000
+  },
+  "status": "complete",
+  "decisions": 300000,
+  "comparison_with_evaluated_model": {
+    "step": 300000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {},
+  "elapsed_s": 74.1,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "3b56b154b108aa3f1c75540c0c041a00e0eb47853fef4109b7c6c1e7122e1777"
+}

@@ -1,0 +1,11 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+Stage & Runs & Decisions & Return & TD loss & Max Q & Identical \\
+\midrule
+U0, stage 1 (smooth RSSI) & 5 & 600k & 2 $\to$ 103 & 0.72 $\to$ 0.51 & 28 $\to$ 17 & 5/5 \\
+U0, stage 2 (alignment) & 5 & 1.5M & 32 $\to$ 269 & 9.98 $\to$ 0.30 & 193 $\to$ 48 & 5/5 \\
+S0 specialists & 70 & 300k & 185 $\to$ 286 & 1.45 $\to$ 0.16 & 101 $\to$ 92 & 70/70 \\
+U (evaluated at 100k) & 5 & 300k & 150 $\to$ 230 & 2.57 $\to$ 0.50 & 85 $\to$ 50 & 5/5 \\
+S specialists (evaluated at 10k--100k) & 70 & 100k & 106 $\to$ 297 & 2.46 $\to$ 0.12 & 89 $\to$ 82 & 70/70 \\
+\bottomrule
+\end{tabular}

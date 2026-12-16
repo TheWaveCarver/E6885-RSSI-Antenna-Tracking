@@ -1,0 +1,29 @@
+{
+  "job": {
+    "id": "specialists__202__Unknown",
+    "family": "specialists",
+    "seed": 202,
+    "category": "Unknown",
+    "budget": 300000,
+    "parent": "results/new/bounded_15min_design/step80b_82_training_campaign/models/alignment__202/FINAL_MODEL.zip",
+    "reference": "results/new/bounded_15min_design/step80b_82_training_campaign/models/specialists__202__Unknown/FINAL_MODEL.zip",
+    "reference_sha256": "b78de9b347ad119a64efa533191dcad24689ef140b6861103afd298eae45791c",
+    "compare_at": 300000
+  },
+  "status": "complete",
+  "decisions": 300000,
+  "comparison_with_evaluated_model": {
+    "step": 300000,
+    "identical": true,
+    "max_abs_difference": 0.0
+  },
+  "episode_mix": {},
+  "elapsed_s": 74.0,
+  "versions": {
+    "python": "3.11.18",
+    "torch": "2.15.0",
+    "sb3": "2.9.2",
+    "numpy": "2.4.6"
+  },
+  "curve_sha256": "bf491494ecd5465c0442c7bb096c23acd6891a4b538d5832b29e45cb020af9c9"
+}
