@@ -13,11 +13,11 @@ Example, with any saved models:
       --label "Revised DQN" --output figures/failure_traces_revised.pdf
 
 The revised-policy traces in the report (data/controller_traces/REVISED_UNIVERSAL_REPLAYS.csv)
-were made with --revised-models, which takes the training output folder holding
-aerial50_lr1e5__<seed>/checkpoint_100000.zip for the five seeds, checks each model hash
-against data/independent_confirmation/EVALUATION_PROTOCOL_LOCK.json, and compares each
-replay with the availability recorded in data/full_validation:
-  python code/trace_episode.py --revised-models path/to/training_output
+are rebuilt with --revised-models, which replays the five revised universal models in
+models/revised_universal, checks each model hash against
+data/independent_confirmation/EVALUATION_PROTOCOL_LOCK.json, and compares each replay with
+the availability recorded in data/full_validation:
+  python code/trace_episode.py --revised-models
 """
 from pathlib import Path
 import argparse
@@ -112,7 +112,9 @@ def rebuild_revised_replays(model_folder):
         trajectory = rebuild_trajectory(recorded)
         check_rebuild(recorded, trajectory)
         for model_seed in MODEL_SEEDS:
-            model_path = Path(model_folder) / f'aerial50_lr1e5__{model_seed}' / 'checkpoint_100000.zip'
+            model_path = Path(model_folder) / f'seed_{model_seed}.zip'
+            if not model_path.exists():  # layout of the original training output
+                model_path = Path(model_folder) / f'aerial50_lr1e5__{model_seed}' / 'checkpoint_100000.zip'
             model_hash = hashlib.sha256(model_path.read_bytes()).hexdigest()
             if model_hash != lock[f'targeted_parent__{model_seed}']['model_sha256']:
                 raise ValueError(f'{model_path} is not the locked revised universal model for seed {model_seed}')
@@ -149,7 +151,8 @@ def main():
     parser.add_argument('--label', default='Replayed DQN')
     parser.add_argument('--output', type=Path, default=ROOT / 'figures' / 'failure_traces_revised.pdf')
     parser.add_argument('--sb3', action='store_true', help='Load models with Stable-Baselines3 instead of NumPy')
-    parser.add_argument('--revised-models', type=Path, help='Training output folder; rebuild the revised-policy replay data')
+    parser.add_argument('--revised-models', type=Path, nargs='?', const=ROOT / 'models' / 'revised_universal',
+                        help='Rebuild the revised-policy replay data (default folder: models/revised_universal)')
     args = parser.parse_args()
     if args.revised_models:
         rebuild_revised_replays(args.revised_models)

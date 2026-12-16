@@ -31,6 +31,7 @@ The gain over the classical controller holds for each of the five training seeds
 | `code/*.py` | Scripts to reproduce the results, make figures and tables, run a demo and run the parity tests |
 | `archive/original_experiment_scripts.zip` | The original experiment scripts exactly as they were run, with a hash index |
 | `data/` | Per-episode and per-path results for every experiment, with SHA-256 receipts (see `data/README.md`) |
+| `models/` | The 150 trained DQN models behind the reported results, with an index (see `models/README.md`) |
 | `figures/` | Figures in PDF and PNG |
 | `documentation/tables/` | Numerical tables behind the report |
 
@@ -44,10 +45,11 @@ python code/reproduce_results.py            # checks data hashes, rebuilds table
 python code/plot_development_diagnostics.py # learning curves, seed, rate, trace, motion-envelope, geometry and RF figures
 python code/generate_latex_tables.py        # writes the LaTeX tables for both reports
 python code/test_reference_implementation.py
+python code/verify_models.py               # checks the 150 models against the evaluation lock
 python code/demo_tracking.py
 ```
 
-`reproduce_results.py` ends with `RESULT REPRODUCTION PASS` if every number matches the recorded results. These scripts use the included result files only; they do not train or run models.
+`reproduce_results.py` ends with `RESULT REPRODUCTION PASS` if every number matches the recorded results. These scripts use the included result files only; they do not train or run models. `verify_models.py` ends with `MODEL VERIFICATION PASS` if every model file has the hash recorded in the evaluation lock, which was written before the fresh confirmation paths were generated.
 
 `test_reference_implementation.py` checks that `antenna_tracking/` produces the same actions, rewards and episode results as the original experiment code in the archive.
 
@@ -59,9 +61,13 @@ The reported models were trained by the original scripts in `archive/original_ex
 
 `code/trace_episode.py` rebuilds any of the 46 traced development episodes in `data/controller_traces` (45 reproduce the recorded classical trace exactly) and replays them with saved models. Only the original universal policy was traced during development; the revised universal traces in the failure-trace figure are replays of the five locked revised models, saved in `data/controller_traces/REVISED_UNIVERSAL_REPLAYS.csv`. Nine of the ten replays reproduce the recorded validation availability exactly; glider seed 202 gives 16.7% instead of 25.0%. The replays use `code/antenna_tracking/numpy_policy.py`, which evaluates a saved Stable-Baselines3 Q-network with NumPy, so they run without PyTorch (`--sb3` uses Stable-Baselines3 instead).
 
-## Not included
+## Trained models
 
-The 63,000 trajectory arrays and the 150 trained model files are too large for this repository and stay on the original project machine. The archive includes an export tool that verifies their hashes against the recorded catalogs and packages them. The trajectory generator and every recorded seed are included, and `data/representative_replays/` has 42 regenerated example paths.
+`models/` holds the 150 models evaluated in the report (about 60 MB): 5 original universal (U0), 70 original specialists (S0), 5 revised universal (U) and 70 revised specialists (S), one per training seed and category. Each is a Stable-Baselines3 DQN file; `models/MODEL_INDEX.csv` lists the family, category, seed, training run and SHA-256 hash of every file. They can be loaded with Stable-Baselines3 (`DQN.load`) or, without PyTorch, with `code/antenna_tracking/numpy_policy.py`. Intermediate checkpoints, replay buffers and training logs are not included.
+
+## Not included: trajectory paths
+
+The 63,000 trajectory paths (28,000 training, 14,000 development, 14,000 original test and 7,000 fresh confirmation paths) are not in this repository because of their size. Each path stores 9,001 three-dimensional positions (15 minutes at 0.1 s) and takes about 165 KB compressed, so the full set is about 10 GB, far above GitHub's recommended repository size of 1 GB. The results do not depend on having them here: every table and figure is rebuilt from the per-episode results in `data/`, which record the seed and SHA-256 hash of every development, original test and confirmation path. The trajectory generator is included in the archive, so a path can be regenerated from its seed; the 42 example paths in `data/representative_replays/` were regenerated this way and match the recorded positions to within 10^-10 m (4 are bit-identical). `data/controller_traces/paths/` also holds the 46 development episodes used for the trace figures. The archive also includes the export tool that packages the full path set from the original project machine after checking every hash.
 
 ## AI use
 

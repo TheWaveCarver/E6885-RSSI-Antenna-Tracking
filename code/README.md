@@ -25,6 +25,7 @@ Small modules that implement the simulation, the classical controller and the tr
 | `plot_development_diagnostics.py` | Learning curves, seed variation, rate dependence, failure traces, motion envelopes, geometry and RF figures |
 | `generate_latex_tables.py` | Write the LaTeX result tables into `documentation/latex/` |
 | `test_reference_implementation.py` | Compare `antenna_tracking/` with the original code |
+| `verify_models.py` | Check every model in `models/` against the hash recorded in the evaluation lock and confirm its network shape |
 | `demo_tracking.py` | Run the probe controller (or a DQN checkpoint with `--checkpoint`) on one example path |
 | `trace_episode.py` | Replay any of the 46 traced development episodes with saved DQN models and plot them against the recorded traces; `--revised-models` rebuilds the revised-policy replay data used in the failure-trace figure |
 | `reconstruct_motion_atlas.py` | Regenerate the example paths shown in the report appendix |
