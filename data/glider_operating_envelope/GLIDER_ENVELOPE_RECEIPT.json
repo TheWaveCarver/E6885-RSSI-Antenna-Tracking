@@ -1,0 +1,25 @@
+{
+  "confirmation_arrays_opened": 0,
+  "decisions": 3960000,
+  "elapsed_s": 88.33502687496366,
+  "episodes": 13200,
+  "limitations": [
+    "Post-confirmation exploratory counterfactual, not a replacement benchmark.",
+    "Time dilation applies to all three coordinates and keeps 900s duration: later original path segments are not visited.",
+    "Standoff is a minimum horizontal range over sampled ticks; constant horizontal translation preserves velocity and altitude. Finite direction grid prefers translations within original 25km slant cap where possible.",
+    "Original elevation and range bounds may be exceeded; all violations recorded and no outcome-based exclusions.",
+    "Physical range used for nominal RF model; no RF manipulation.",
+    "One matched reset/noise seed per path; fixed five training seeds; no real hardware validation."
+  ],
+  "models_trained": 0,
+  "nominal_parity_episodes": 2200,
+  "output_sha256": {
+    "GLIDER_ENVELOPE_EPISODES.csv": "b6f99848495ec327afe4112c72d4e86361024eb089ee9cb65327738e3ea287e3",
+    "GLIDER_ENVELOPE_SUMMARY.csv": "6ce0039c047069aa7f8218dc8e15397cfc4cfa33a3dc2c04781c02dc5460a641",
+    "PROTOCOL.json": "aed9ade07a7ec50d1153bcc966232a2587fad4e773bcc9b1a78e7a0b8b8e7e82"
+  },
+  "paths": 200,
+  "protocol_sha256": "aed9ade07a7ec50d1153bcc966232a2587fad4e773bcc9b1a78e7a0b8b8e7e82",
+  "status": "GLIDER ENVELOPE DIAGNOSTIC PASS",
+  "test_arrays_opened": 0
+}

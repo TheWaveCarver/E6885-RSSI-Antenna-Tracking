@@ -1,0 +1,208 @@
+{
+  "atlas": {
+    "columns": [
+      "relative XY",
+      "height change versus time",
+      "3D speed versus time",
+      "absolute receiver-centered XY with NESW compass"
+    ],
+    "paths_per_category": 3
+  },
+  "candidate_envelopes_m": [
+    [
+      500,
+      15000
+    ],
+    [
+      500,
+      25000
+    ],
+    [
+      500,
+      35000
+    ],
+    [
+      1000,
+      15000
+    ],
+    [
+      1000,
+      25000
+    ],
+    [
+      1000,
+      35000
+    ]
+  ],
+  "categories": {
+    "Bicycle": [
+      "commute",
+      "winding_path",
+      "straight_cruise"
+    ],
+    "Boat": [
+      "steady_course",
+      "gradual_turn",
+      "maneuvering"
+    ],
+    "Car": [
+      "highway",
+      "suburban",
+      "urban",
+      "curved_road"
+    ],
+    "Glider": [
+      "straight_glide",
+      "thermal_climb",
+      "climb_and_glide",
+      "descending_glide"
+    ],
+    "Helicopter": [
+      "mixed",
+      "hover_maneuver",
+      "transit",
+      "orbit"
+    ],
+    "Hiker": [
+      "steady_walk",
+      "winding_trail",
+      "pauses"
+    ],
+    "Hot Air Balloon": [
+      "level_drift",
+      "gradual_ascent",
+      "gradual_descent",
+      "wind_layer_transition"
+    ],
+    "Motorcycle": [
+      "steady_cruise",
+      "winding_road",
+      "stop_and_go"
+    ],
+    "Quadcopter": [
+      "mixed",
+      "waypoint_transit",
+      "agile",
+      "hover"
+    ],
+    "Skydiver": [
+      "freefall_and_deployment",
+      "canopy_drift",
+      "maneuvering_approach",
+      "landing_and_ground"
+    ],
+    "Squad": [
+      "steady_patrol",
+      "formation_maneuver",
+      "halt_and_go"
+    ],
+    "Stationary": [
+      "fixed"
+    ],
+    "Train": [
+      "straight_track",
+      "gentle_curves",
+      "station_approach"
+    ],
+    "Unknown": [
+      "persistent",
+      "variable",
+      "abrupt_goal"
+    ]
+  },
+  "category_count": 14,
+  "dataset_candidate_seed_interval_reserved": [
+    2148483648,
+    2218483647
+  ],
+  "decision_interval_s": 3,
+  "decisions_per_path": 300,
+  "duration_s": 900,
+  "geometry_requirements": {
+    "az_rate_deg_s": 2,
+    "discrete_trackability": "perfect-information reference required; not yet implemented",
+    "el_max_deg": 80,
+    "el_min_deg": -5,
+    "el_rate_deg_s": 1,
+    "initial_alignment": "legacy randomized pointing offset distribution",
+    "physical_limits": "new subtype limits and 15-minute route continuity pending verification",
+    "range": "throughout entire episode; final thresholds pending pilot"
+  },
+  "legacy_taxonomy_sha256": "9d17b5ac3983ae90d7536d20cd85654063dc90a53e870f01c2d609c2f888a217",
+  "legacy_taxonomy_source": "src/legacy/step54_mixed_motion_library.py",
+  "limitations": [
+    "No new motion trajectories or policies generated in this step.",
+    "New subtype names and training budgets are provisional pending physical feasibility and compute benchmark.",
+    "Five seeds are a planned replication count, not a guarantee of statistical power.",
+    "Original Aircraft benchmark remains separate; replacing it does not solve its tracking failure."
+  ],
+  "physics_dt_s": 0.1,
+  "pilot_candidates_per_subtype": 20,
+  "pilot_seed_interval_reserved": [
+    2147483648,
+    2148483647
+  ],
+  "placement": {
+    "antenna_xyz_m": [
+      0,
+      0,
+      0
+    ],
+    "bearing_distribution": "continuous uniform 0 to 360 degrees before screening",
+    "heading": "independently randomized",
+    "transform": "rigid horizontal rotation and translation; no time or distance scaling"
+  },
+  "planned_bootstrap_replicates": 10000,
+  "planned_models": {
+    "alignment_reward_universal": 5,
+    "motion_specialists": 70,
+    "rss_reward_universal": 5
+  },
+  "planned_pilot_candidates": 920,
+  "planned_split_counts": {
+    "test": 14000,
+    "train": 28000,
+    "validation": 14000
+  },
+  "planned_total_paths": 56000,
+  "previous_catalogs_checked": [
+    {
+      "catalog": "data/trajectory_v6_frozen/DATASET_RESOURCE_CATALOG_48000.csv",
+      "rows": 48000,
+      "seed_max": 2147469819,
+      "seed_min": 15614,
+      "sha256": "ad7ba6e3589ddbaab25564b8eaa14e32ae1504cb5ce60346ad06695a83de9ce0"
+    },
+    {
+      "catalog": "results/new/step56b_v7_geometry_eligible_confirmation/STEP56_FROZEN_CONFIRMATION_CATALOG.csv",
+      "rows": 12000,
+      "seed_max": 2147451014,
+      "seed_min": 19169,
+      "sha256": "0a65544b8a92181111eb914e5dd3e0b0e26920bbdbc3671874ee8f83cb3361e9"
+    }
+  ],
+  "proposed_subtype_count": 46,
+  "provisional_training_decisions_per_seed": {
+    "alignment_finetune": 1500000,
+    "rss_reward": 600000,
+    "specialist_finetune": 300000
+  },
+  "status": "PROPOSED_DESIGN_NOT_DATASET_FREEZE",
+  "training_seeds": [
+    7,
+    21,
+    42,
+    101,
+    202
+  ],
+  "trajectory_seed_reservation": {
+    "algorithm": "deterministic first-fit unused inclusive blocks in upper uint32 range",
+    "future_candidates": "allocate unique seeds from the corresponding reserved block without reuse; verify against the sealed prior catalogs before generation",
+    "integer_storage": "Python int or int64; do not cast trajectory seeds to signed int32",
+    "legacy_catalog_check_performed": true,
+    "legacy_catalog_unique_seeds_checked": 60000,
+    "search_max": 4000000000,
+    "search_min": 2147483648
+  },
+  "xyz_samples": 9001
+}

@@ -1,0 +1,32 @@
+{
+  "validation": {
+    "effect_pp": 19.93074761904762,
+    "role": "validation descriptive only"
+  },
+  "test": {
+    "metric": "within_3deg_pct",
+    "contrast": [
+      "Alignment25_recovery",
+      "Probe25_recovery"
+    ],
+    "effect_pp": 19.767471428571433,
+    "ci95_pp": [
+      19.423407738095243,
+      20.111801309523816
+    ],
+    "paths": 14000,
+    "categories": 14,
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261214,
+    "baseline_pct": 53.73590476190477,
+    "alignment_recovery_pct": 73.50337619047619,
+    "seed_effects_pp": {
+      "7": 16.612928571428572,
+      "21": 18.882428571428573,
+      "42": 23.8912619047619,
+      "101": 16.920738095238097,
+      "202": 22.53
+    },
+    "interpretation": "Conditional on five fixed training seeds; paired path bootstrap, equal category weights; no claim of training-seed population uncertainty."
+  }
+}

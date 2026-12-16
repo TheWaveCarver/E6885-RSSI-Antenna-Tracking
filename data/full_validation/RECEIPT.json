@@ -1,0 +1,35 @@
+{
+  "classical_parity_paths": 14000,
+  "decisions": 46200000,
+  "episodes": 154000,
+  "family_episodes": {
+    "Probe25_recovery": 14000,
+    "RevisedSpecialist_recovery": 70000,
+    "RevisedUniversal_recovery": 70000
+  },
+  "fg_selected_parity_episodes": 9200,
+  "limitations": [
+    "Existing validation previously observed; not independent.",
+    "No model or checkpoint selection in this step.",
+    "True category supplied externally for specialist routing.",
+    "Decision endpoint pointing error <=3 degrees, not measured RF link availability.",
+    "One paired reset per path, five fixed training seeds."
+  ],
+  "max_parity_abs": 0.0,
+  "models": 75,
+  "models_trained": 0,
+  "output_sha256": {
+    "CATEGORY_SUMMARY.csv": "400cd4b4f123aa497ac10c963186e68f6ec4921c672e614d74cf06778dd4ac2f",
+    "PAIRED_VALIDATION_PATHS.csv": "e837476fd684e92c9a0438f83494e5278aa596229279c52b0be98495f478a7a2",
+    "REVISED_VALIDATION_EPISODES.csv": "07152e8de9ef291cc4082b7d3f3e2abae56540c97b45db42c9056fcbbbded537",
+    "SEED_SUMMARY.csv": "e4d6d380f321f5087d34cb5f6d28649aedb75a314420122b06048fd722b59bd3",
+    "VALIDATION_PROTOCOL_LOCK.json": "b60d4866bf7eccf1965bce6bd72200876c68c648e4d2e79d5a233bf8c93def6d"
+  },
+  "path_result_chain_sha256": "26567bd17a4b40b5cc1c8a7bfc297315b07fa5d7208d366b01463d7f093a5272",
+  "paths": 14000,
+  "positive_categories": 12,
+  "protocol_sha256": "b60d4866bf7eccf1965bce6bd72200876c68c648e4d2e79d5a233bf8c93def6d",
+  "status": "STEP89H FULL DEVELOPMENT VALIDATION PASS",
+  "test_arrays_opened": 0,
+  "test_metrics_opened": 0
+}

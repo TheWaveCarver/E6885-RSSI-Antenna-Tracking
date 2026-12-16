@@ -1,0 +1,865 @@
+{
+  "benchmark_config": {
+    "benchmark_source_sha256": "8e8fc3642fec4b4d6e7173afb4ee66499100e11c3d26ab421a6dc0566054fe5b",
+    "controller_families": [
+      "Hold25",
+      "Probe25",
+      "Probe25_recovery",
+      "RSSI25",
+      "RSSI25_recovery",
+      "Alignment25",
+      "Alignment25_recovery",
+      "Expert25",
+      "Expert25_recovery"
+    ],
+    "decisions_per_episode": 300,
+    "episodes_per_path": 33,
+    "model_catalog_sha256": "1981f1e73724a93890b0fa534ab0c6011085647c04cfb9f57f723da2a8eab7cc",
+    "model_seeds": [
+      7,
+      21,
+      42,
+      101,
+      202
+    ],
+    "reset_seed_rule": "SHA256 ELEN_E6885_BOUNDED_15MIN_PAIRED_SENSOR_V1|seed; one shared reset per path",
+    "sample_seeds": [
+      2171483780,
+      2171983697,
+      2172483792,
+      2172983838,
+      2173483748,
+      2173983960,
+      2174483771,
+      2174983754,
+      2175483731,
+      2175983846,
+      2176483809,
+      2176983868,
+      2177483700,
+      2177983733,
+      2178483767,
+      2178983883,
+      2179483869,
+      2179983766,
+      2180483821,
+      2180983868,
+      2181483959,
+      2181983654,
+      2182483737,
+      2182983721,
+      2183483834,
+      2183983656,
+      2184483925,
+      2184983967,
+      2185483885,
+      2185983873,
+      2186483887,
+      2186983668,
+      2187483868,
+      2187983752,
+      2188483896,
+      2188983792,
+      2189483930,
+      2189983734,
+      2190483687,
+      2190984255,
+      2191483824,
+      2191983839,
+      2192483902,
+      2192983799,
+      2193483850,
+      2193983935
+    ],
+    "selection": "one fixed hash-ranked validation path per subtype; timing only; no metrics retained",
+    "source_sha256": {
+      "step30_discrete_classical_v5.py": "b6fd2b7bcecd3bd282f690583a36e2d8fc71f669667a4990765460b898e9f41d",
+      "step36_multiscale_probe.py": "3418e87a5ab621591be9d6406b976cd6ec0ab01ecca375d1f51ed7fd54a9dfbc",
+      "step38_rssi_floor_reacquisition.py": "e8c077b574d66a7725c870a88caefae891201c8cd2ad21c8daf67c0416ca5e88",
+      "step45_matched_probe_recovery.py": "35f743eb91eab7278694ef1316e92d566bb9fc31c78ad31ee6ba12fad9e65a6b"
+    },
+    "status": "STEP83A TIMING PROTOCOL",
+    "step79_receipt_sha256": "e11270f040808ef84d5e2f2cd0792e98b05223711b5fa7a3ead7baaa3d79aa33",
+    "test_policy_sealed": true,
+    "training_protocol_sha256": "ee9b73b3c65fb2c9153f3de2ee531a1f7105f7ba037b3561ac45d7a3e3e0ba17",
+    "training_receipt_sha256": "d428d6a3ad7c0b50a4c7d27b793b3e3d7116afc8012f0ed41067b6e9b0353bed",
+    "validation_catalog_sha256": "872e71304c119d8ebf189cf869d1c2f840035dd51aa55ff26628c06b764e5ec4",
+    "workers": 4
+  },
+  "decisions_per_episode": 300,
+  "episodes_per_path": 11,
+  "families": [
+    "Probe25_recovery",
+    "RevisedUniversal_recovery",
+    "RevisedSpecialist_recovery"
+  ],
+  "fg_hashes": {
+    "FINAL_SPECIALIST_EPISODES.csv": "a020f9379a2a5de98942e4fea091db420854424538799470afdfd7183928ce22",
+    "PROTOCOL.json": "799067590f691858b70a54c7b0cd45f4cccd8b1593ba79d40707070353e1885f",
+    "SELECTED_SPECIALISTS.json": "f9ee343f1298d01797776f77c610d446cad987d695d04388ad8bec4b9ea18a6c"
+  },
+  "fg_receipt_sha256": "9b7f357eba120598aad33c25a034662db03b9f5d6cb61907da427487ac2c98e9",
+  "metrics": [
+    "within_3deg_pct",
+    "mean_error_deg",
+    "p90_error_deg",
+    "mean_measured_rssi_dbm",
+    "motor_travel_deg",
+    "recovery_search_pct",
+    "recovery_activations"
+  ],
+  "model_seeds": [
+    7,
+    21,
+    42,
+    101,
+    202
+  ],
+  "model_selection": {
+    "categories": {
+      "Bicycle": {
+        "availability_pct": 88.18555555555555,
+        "checkpoint": 50000,
+        "delta_pp": 3.602222222222224,
+        "models": {
+          "101": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__101__Bicycle/checkpoint_050000.zip",
+            "sha256": "b060367aa521947ca1e1ad2385d6e3fb075156a24bbe0bd16eda714141481902"
+          },
+          "202": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__202__Bicycle/checkpoint_050000.zip",
+            "sha256": "49fd25d547cf86fa496e5b1808fa5d8a3df30475a5df2d0e87c9bb9b67f79076"
+          },
+          "21": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__21__Bicycle/checkpoint_050000.zip",
+            "sha256": "c19f2512cffa4947ece2e1715c845823d59aca4518480feea7145c080dcf4b35"
+          },
+          "42": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__42__Bicycle/checkpoint_050000.zip",
+            "sha256": "0ed3379542c7bc4182a0c6767836267dc58ee56df32471faa411570b0eba8345"
+          },
+          "7": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__7__Bicycle/checkpoint_050000.zip",
+            "sha256": "485185b05adf2982b3c1b1925882e7853434271bee8a171e39c34d2413ea1919"
+          }
+        },
+        "parent_pct": 84.58333333333333,
+        "variant": "lr3e5_mix20"
+      },
+      "Boat": {
+        "availability_pct": 90.36222222222223,
+        "checkpoint": 50000,
+        "delta_pp": 2.3500000000000085,
+        "models": {
+          "101": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__101__Boat/checkpoint_050000.zip",
+            "sha256": "1edcc6f863c0e64308eb10e936516949e02f1c5080831fad199d86be06e6e640"
+          },
+          "202": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__202__Boat/checkpoint_050000.zip",
+            "sha256": "6b447366d8a499d1fd9c38289dd80d221fa6bc081875a78ab5e60927a73fc1cc"
+          },
+          "21": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__21__Boat/checkpoint_050000.zip",
+            "sha256": "7bf79d463b75bd90322eed88065422bfd1fb026fba50fd6d998232234a4fc786"
+          },
+          "42": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__42__Boat/checkpoint_050000.zip",
+            "sha256": "c1d15694ca58fc1963faa2b8e4642dd144dcd40ed17fc054abaa96e917bc078a"
+          },
+          "7": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__7__Boat/checkpoint_050000.zip",
+            "sha256": "1a0fed794b96678f89bd17a736f8bdae01442e635c233b5363be44d4b47819c7"
+          }
+        },
+        "parent_pct": 88.01222222222222,
+        "variant": "lr3e5_mix20"
+      },
+      "Car": {
+        "availability_pct": 81.305,
+        "checkpoint": 25000,
+        "delta_pp": 1.7833333333333314,
+        "models": {
+          "101": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__101__Car/checkpoint_025000.zip",
+            "sha256": "bc2fccfe066c0939ccc5c2661d7a28a636a4a6f38a124062cba8268a7af36091"
+          },
+          "202": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__202__Car/checkpoint_025000.zip",
+            "sha256": "d2a7eee9f9c312f0871264c968090d6ef3403f6cb85b1904a5ca42be9c06a156"
+          },
+          "21": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__21__Car/checkpoint_025000.zip",
+            "sha256": "c6494dd9a6461667adbc631ee5e033dec3e3361c1445aa1928d2309c9899e0c3"
+          },
+          "42": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__42__Car/checkpoint_025000.zip",
+            "sha256": "bdce24756a385564206bd23d15ba51f2ec69fe4b59d5863b782ec58331c01bf4"
+          },
+          "7": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__7__Car/checkpoint_025000.zip",
+            "sha256": "a9cfbb48ad2cf8412bbdd6e5cc794f687793b454a369ef14916e30eeeb875a2a"
+          }
+        },
+        "parent_pct": 79.52166666666668,
+        "variant": "lr3e5"
+      },
+      "Glider": {
+        "availability_pct": 37.66,
+        "checkpoint": 50000,
+        "delta_pp": -0.42250000000000654,
+        "models": {
+          "101": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__101__Glider/checkpoint_050000.zip",
+            "sha256": "38d1e458e5ea292004ce3ec5d6445fd3eca6269b9b8b36fa7b156c5f907c1df4"
+          },
+          "202": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__202__Glider/checkpoint_050000.zip",
+            "sha256": "a5f5f5d1f3a5b9cdd7506207a7146706f1cf59ff653309443791f903a5380ba8"
+          },
+          "21": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__21__Glider/checkpoint_050000.zip",
+            "sha256": "9f9709ccb7f04897dd65467b7eb808ed76949e42d901a7ae14795930ab7f1871"
+          },
+          "42": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__42__Glider/checkpoint_050000.zip",
+            "sha256": "b2b0d6b93cced5a81ed122a437fbd7c1e388eddc138c035ecc300c09b2682d0e"
+          },
+          "7": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__7__Glider/checkpoint_050000.zip",
+            "sha256": "8f6937575581a4f7317caa854295c63691ab1bb48ed7f870f3824dbfb3eb6a9a"
+          }
+        },
+        "parent_pct": 38.0825,
+        "variant": "lr3e5"
+      },
+      "Helicopter": {
+        "availability_pct": 81.26833333333333,
+        "checkpoint": 100000,
+        "delta_pp": 1.2549999999999955,
+        "models": {
+          "101": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__101__Helicopter/checkpoint_100000.zip",
+            "sha256": "c99bb8fbc19b2e1d47e1ce4ed9175170b44d686bfed4a7b8c6b41688e196140c"
+          },
+          "202": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__202__Helicopter/checkpoint_100000.zip",
+            "sha256": "8e6995f7b6b56d1bcfc87de2bfc0b99f0adf6150892ea356c33ee50d09587b09"
+          },
+          "21": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__21__Helicopter/checkpoint_100000.zip",
+            "sha256": "caefc1a310e1f6655e7dcb0ebbc65c7a6791b40cd92b28f7a767551b226b2692"
+          },
+          "42": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__42__Helicopter/checkpoint_100000.zip",
+            "sha256": "5fc893888db1abbc967f6f478be5fe4927388b4525f74c3f81ca4fc67da1f3e5"
+          },
+          "7": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__7__Helicopter/checkpoint_100000.zip",
+            "sha256": "df12d129a8c441fabea815636b8f9e4915f0bd5e0bced6a7574db4cc93248f33"
+          }
+        },
+        "parent_pct": 80.01333333333334,
+        "variant": "lr1e5"
+      },
+      "Hiker": {
+        "availability_pct": 94.40444444444445,
+        "checkpoint": 100000,
+        "delta_pp": 4.159999999999997,
+        "models": {
+          "101": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__101__Hiker/checkpoint_100000.zip",
+            "sha256": "c6a767dfb29afe1db201d434c5a46827f093a27c57295c97621ec448b2313175"
+          },
+          "202": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__202__Hiker/checkpoint_100000.zip",
+            "sha256": "8bb6b8c90afbbb0a44f70d2a5b6acbabc1ccc2abc412d483b627cf2fefcad8f5"
+          },
+          "21": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__21__Hiker/checkpoint_100000.zip",
+            "sha256": "5f0a3fa6dd3a0fe2f0907e35607ceeaee5027fcda8ed2fc236703b3370c972a2"
+          },
+          "42": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__42__Hiker/checkpoint_100000.zip",
+            "sha256": "4952de0fc9b4c106cef678a86a0bc5dae8335cc5ac19230eae924f74c8db5219"
+          },
+          "7": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__7__Hiker/checkpoint_100000.zip",
+            "sha256": "71f2ed389909ad8e7a388ee733f112c92f5b9084d1071d4b4ffec389ec12e358"
+          }
+        },
+        "parent_pct": 90.24444444444445,
+        "variant": "lr3e5_mix20"
+      },
+      "Hot Air Balloon": {
+        "availability_pct": 59.3725,
+        "checkpoint": 100000,
+        "delta_pp": 2.530833333333341,
+        "models": {
+          "101": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__101__Hot_Air_Balloon/checkpoint_100000.zip",
+            "sha256": "fe1cc0ceb9499f2bbf0a4e74ecb0a7c677be7c05586a219fcb9c7aa517926d1c"
+          },
+          "202": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__202__Hot_Air_Balloon/checkpoint_100000.zip",
+            "sha256": "20407a266b3d4cead09cea6db123b0e0b08f6c7eb617e65251b75b1003eddb1c"
+          },
+          "21": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__21__Hot_Air_Balloon/checkpoint_100000.zip",
+            "sha256": "4f63c7d80e3c2fd415fb7ae79c236aa31f2d2818cb61c6f1c08c13efe624b655"
+          },
+          "42": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__42__Hot_Air_Balloon/checkpoint_100000.zip",
+            "sha256": "584c582a45990b91bb396a7ad658fa011cf3150bd9f108bbb643996de38ef5ea"
+          },
+          "7": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__7__Hot_Air_Balloon/checkpoint_100000.zip",
+            "sha256": "32ae8b80c2677fbc69a22a341dd3378b79f0782ebd690cb52ff97b7dde973089"
+          }
+        },
+        "parent_pct": 56.84166666666666,
+        "variant": "lr1e5"
+      },
+      "Motorcycle": {
+        "availability_pct": 86.73111111111112,
+        "checkpoint": 50000,
+        "delta_pp": 4.588888888888903,
+        "models": {
+          "101": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__101__Motorcycle/checkpoint_050000.zip",
+            "sha256": "23b5dfcd45632e0a3979c9bf21361b00e6688a120c1d0dc2d8e36610bc156a8b"
+          },
+          "202": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__202__Motorcycle/checkpoint_050000.zip",
+            "sha256": "711de5b0fe37dab1a54885316b74ba47bf01ff2128e4536e40f03ccb05870ef4"
+          },
+          "21": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__21__Motorcycle/checkpoint_050000.zip",
+            "sha256": "a236ed4d3e0ea5d6dcd4dcc9b24b58cad51d488cebf92471ce339931040b3eea"
+          },
+          "42": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__42__Motorcycle/checkpoint_050000.zip",
+            "sha256": "0fa5b890a6dcb73ec38df106d36f7bbf8462c2634b93fff50a80b29588b75fb7"
+          },
+          "7": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__7__Motorcycle/checkpoint_050000.zip",
+            "sha256": "1d874ba518b7ffdcce2dc2f7b738cceea4faaf2db017190f4243af68c8f420cb"
+          }
+        },
+        "parent_pct": 82.14222222222222,
+        "variant": "lr3e5_mix20"
+      },
+      "Quadcopter": {
+        "availability_pct": 91.1875,
+        "checkpoint": 100000,
+        "delta_pp": 1.6599999999999966,
+        "models": {
+          "101": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__101__Quadcopter/checkpoint_100000.zip",
+            "sha256": "d836bcfec484e3a26452545cddd268d5988df3e1f796eed51d9171c076aa5aed"
+          },
+          "202": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__202__Quadcopter/checkpoint_100000.zip",
+            "sha256": "ae5d25c9fcd82fa60af1c1948407f7b6c22ede43077f81d008d88c7dfe1b71cd"
+          },
+          "21": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__21__Quadcopter/checkpoint_100000.zip",
+            "sha256": "a5210b1a01fbde68745a440b635b2cbf68f1dbd4f151f8884b4fd1146d8c9c54"
+          },
+          "42": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__42__Quadcopter/checkpoint_100000.zip",
+            "sha256": "a3748a6e99a53e6d585380fa57ac6e5ab5e768c83f2d1e112e284957e02482c6"
+          },
+          "7": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__7__Quadcopter/checkpoint_100000.zip",
+            "sha256": "402071cf4826734a690d0952faa7d3454cc245981194a9a578f5bb632e51deff"
+          }
+        },
+        "parent_pct": 89.5275,
+        "variant": "lr1e5"
+      },
+      "Skydiver": {
+        "availability_pct": 75.98916666666668,
+        "checkpoint": 100000,
+        "delta_pp": -0.44249999999999545,
+        "models": {
+          "101": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__101__Skydiver/checkpoint_100000.zip",
+            "sha256": "2e7495c314c6124e82129c51163b9d309bc42855a6ff40f94a411dda78425733"
+          },
+          "202": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__202__Skydiver/checkpoint_100000.zip",
+            "sha256": "a68b39f6e92c2e45a9c5ea25004cd1b27311f64e3d2cd643762e7e2ffe1d7df8"
+          },
+          "21": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__21__Skydiver/checkpoint_100000.zip",
+            "sha256": "331027f29f67c0da831af1f3a0cfcda889dcb11b9c1f9a4133e28d3e11cbcaed"
+          },
+          "42": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__42__Skydiver/checkpoint_100000.zip",
+            "sha256": "b278220e92c8d332e6b30a309b8c2a405ff4c6796cf27df82e4a47f26a4e4b0c"
+          },
+          "7": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__7__Skydiver/checkpoint_100000.zip",
+            "sha256": "5a9224593fdd1dc07707b90307d0f7583323651f010f49e50e0b5dc563c1b532"
+          }
+        },
+        "parent_pct": 76.43166666666667,
+        "variant": "lr1e5"
+      },
+      "Squad": {
+        "availability_pct": 94.82111111111112,
+        "checkpoint": 50000,
+        "delta_pp": 5.866666666666674,
+        "models": {
+          "101": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__101__Squad/checkpoint_050000.zip",
+            "sha256": "987122076b64c8d0aa31d7349bedf7531e49983e804e160f9e50191bd8c74062"
+          },
+          "202": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__202__Squad/checkpoint_050000.zip",
+            "sha256": "e022f6604d61d8e1d4b30717fe9c2dc6cbb9d2b694605e8565d42026857f6f2f"
+          },
+          "21": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__21__Squad/checkpoint_050000.zip",
+            "sha256": "866577377882d5212e6bb97b32ae5604770f208f6f2b57f2788e71f2968a4db8"
+          },
+          "42": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__42__Squad/checkpoint_050000.zip",
+            "sha256": "433ec901bf9ff0fef6d7cf94daf1d4021aa78f3eb64640f866dcc85d85f621c2"
+          },
+          "7": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__7__Squad/checkpoint_050000.zip",
+            "sha256": "de1f1e1aa0e8d83cf320a681f00269634dcbab6e017d15271dc317bbe0ef533a"
+          }
+        },
+        "parent_pct": 88.95444444444445,
+        "variant": "lr3e5_mix20"
+      },
+      "Stationary": {
+        "availability_pct": 93.46666666666665,
+        "checkpoint": 100000,
+        "delta_pp": 4.316666666666649,
+        "models": {
+          "101": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__101__Stationary/checkpoint_100000.zip",
+            "sha256": "e2e9f5e7e8784459bf2e2a243133b903b6bc203d6e6dcb22b1d36678dddba2b8"
+          },
+          "202": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__202__Stationary/checkpoint_100000.zip",
+            "sha256": "5a66e8e4a8432b1d734b16300273a1f6c483133bcc270a95c05d622a967b66c3"
+          },
+          "21": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__21__Stationary/checkpoint_100000.zip",
+            "sha256": "d4aa925a4e502a64ab7eebc805bf4e5980e59fb7017f61d78a872fa043a31ae0"
+          },
+          "42": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__42__Stationary/checkpoint_100000.zip",
+            "sha256": "8586bdabb236e9a507665e83a3165c5e37fc3d7bceaca412d24711ccd13c66b3"
+          },
+          "7": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__7__Stationary/checkpoint_100000.zip",
+            "sha256": "56efe5de41113935207a4491916d4f378889114c21276aad6e86de95ab7d60bb"
+          }
+        },
+        "parent_pct": 89.15,
+        "variant": "lr1e5"
+      },
+      "Train": {
+        "availability_pct": 81.19,
+        "checkpoint": 50000,
+        "delta_pp": 6.162222222222226,
+        "models": {
+          "101": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__101__Train/checkpoint_050000.zip",
+            "sha256": "2fe887c0a461b6ee6bd71376a27522a431bf36f78aecbcd9fc33fa77628aaafd"
+          },
+          "202": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__202__Train/checkpoint_050000.zip",
+            "sha256": "7132f8eebd6aa590e591158c84c4dd166c63ebc1a662b84506f255d9a4743350"
+          },
+          "21": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__21__Train/checkpoint_050000.zip",
+            "sha256": "3bac96d5ffaa3fee1b2218de0dcfb486e188c53f7678652719810d604614ae60"
+          },
+          "42": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__42__Train/checkpoint_050000.zip",
+            "sha256": "47cb2edca56d35a831fb96a3842f96960553718e0ea7082556a137880df6b7d0"
+          },
+          "7": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__7__Train/checkpoint_050000.zip",
+            "sha256": "21301c0551bb24ba5ba713e83397bb3b938ff00286ebb8657a51499a82312283"
+          }
+        },
+        "parent_pct": 75.02777777777777,
+        "variant": "lr3e5"
+      },
+      "Unknown": {
+        "availability_pct": 71.74222222222221,
+        "checkpoint": 10000,
+        "delta_pp": -1.6899999999999977,
+        "models": {
+          "101": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__101__Unknown/checkpoint_010000.zip",
+            "sha256": "4c7e8ff2dfc2a48ad6c69a346d102463dd1bfeb7b694a8e2d8026f460f4f491c"
+          },
+          "202": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__202__Unknown/checkpoint_010000.zip",
+            "sha256": "d3464034b1cf61daafb551343aac3eee2ba27124b558785d61f5594ab43d6d2b"
+          },
+          "21": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__21__Unknown/checkpoint_010000.zip",
+            "sha256": "7622f466467a247151241e9df4ed1fa827733a1db4e27b16f1aead16e85187be"
+          },
+          "42": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__42__Unknown/checkpoint_010000.zip",
+            "sha256": "ef66449c53400fa0bc2b2685ed7d956105f5b6f3aa93997a3c580a181c3ee645"
+          },
+          "7": {
+            "path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__7__Unknown/checkpoint_010000.zip",
+            "sha256": "2ccac5a978908ab8a3a91bde3b145e179503cc5e44c4df8d01625dd775d08f94"
+          }
+        },
+        "parent_pct": 73.43222222222221,
+        "variant": "lr1e5"
+      }
+    },
+    "mean_parent_pct": 77.99750000000002,
+    "mean_specialist_pct": 80.5489880952381,
+    "parent_models": {
+      "targeted_parent__101": {
+        "model_sha256": "84b4a76db27326eb44622c92d7e2dc18816f88afcac5d60e6d4cca8ac9536c60",
+        "relative_model_path": "results/new/bounded_15min_design/step89e2_targeted_universal_pilot/jobs/aerial50_lr1e5__101/checkpoint_100000.zip"
+      },
+      "targeted_parent__202": {
+        "model_sha256": "c4840fe66660ca184fd4fa3f4148c1b2ceae982a34cd4aa8529504fd7690c3ea",
+        "relative_model_path": "results/new/bounded_15min_design/step89e2_targeted_universal_pilot/jobs/aerial50_lr1e5__202/checkpoint_100000.zip"
+      },
+      "targeted_parent__21": {
+        "model_sha256": "a34decf1f9119b65e226f82396177eb3210d6e8746e69bd255914fb06a406eef",
+        "relative_model_path": "results/new/bounded_15min_design/step89e2_targeted_universal_pilot/jobs/aerial50_lr1e5__21/checkpoint_100000.zip"
+      },
+      "targeted_parent__42": {
+        "model_sha256": "5af99c277aff476ae0c767788835da91b84d1388b4a570a06d7cbca57497aa4f",
+        "relative_model_path": "results/new/bounded_15min_design/step89e2_targeted_universal_pilot/jobs/aerial50_lr1e5__42/checkpoint_100000.zip"
+      },
+      "targeted_parent__7": {
+        "model_sha256": "bf6d95484d1f33a44e465aa82c1e73e6a1416ea21fcd15d7349221f7aabed5ac",
+        "relative_model_path": "results/new/bounded_15min_design/step89e2_targeted_universal_pilot/jobs/aerial50_lr1e5__7/checkpoint_100000.zip"
+      }
+    },
+    "positive_categories": 11,
+    "status": "89FG DEVELOPMENT SELECTION ONLY"
+  },
+  "models": {
+    "revised_specialist__101__Bicycle": {
+      "model_sha256": "b060367aa521947ca1e1ad2385d6e3fb075156a24bbe0bd16eda714141481902",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__101__Bicycle/checkpoint_050000.zip"
+    },
+    "revised_specialist__101__Boat": {
+      "model_sha256": "1edcc6f863c0e64308eb10e936516949e02f1c5080831fad199d86be06e6e640",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__101__Boat/checkpoint_050000.zip"
+    },
+    "revised_specialist__101__Car": {
+      "model_sha256": "bc2fccfe066c0939ccc5c2661d7a28a636a4a6f38a124062cba8268a7af36091",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__101__Car/checkpoint_025000.zip"
+    },
+    "revised_specialist__101__Glider": {
+      "model_sha256": "38d1e458e5ea292004ce3ec5d6445fd3eca6269b9b8b36fa7b156c5f907c1df4",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__101__Glider/checkpoint_050000.zip"
+    },
+    "revised_specialist__101__Helicopter": {
+      "model_sha256": "c99bb8fbc19b2e1d47e1ce4ed9175170b44d686bfed4a7b8c6b41688e196140c",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__101__Helicopter/checkpoint_100000.zip"
+    },
+    "revised_specialist__101__Hiker": {
+      "model_sha256": "c6a767dfb29afe1db201d434c5a46827f093a27c57295c97621ec448b2313175",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__101__Hiker/checkpoint_100000.zip"
+    },
+    "revised_specialist__101__Hot_Air_Balloon": {
+      "model_sha256": "fe1cc0ceb9499f2bbf0a4e74ecb0a7c677be7c05586a219fcb9c7aa517926d1c",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__101__Hot_Air_Balloon/checkpoint_100000.zip"
+    },
+    "revised_specialist__101__Motorcycle": {
+      "model_sha256": "23b5dfcd45632e0a3979c9bf21361b00e6688a120c1d0dc2d8e36610bc156a8b",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__101__Motorcycle/checkpoint_050000.zip"
+    },
+    "revised_specialist__101__Quadcopter": {
+      "model_sha256": "d836bcfec484e3a26452545cddd268d5988df3e1f796eed51d9171c076aa5aed",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__101__Quadcopter/checkpoint_100000.zip"
+    },
+    "revised_specialist__101__Skydiver": {
+      "model_sha256": "2e7495c314c6124e82129c51163b9d309bc42855a6ff40f94a411dda78425733",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__101__Skydiver/checkpoint_100000.zip"
+    },
+    "revised_specialist__101__Squad": {
+      "model_sha256": "987122076b64c8d0aa31d7349bedf7531e49983e804e160f9e50191bd8c74062",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__101__Squad/checkpoint_050000.zip"
+    },
+    "revised_specialist__101__Stationary": {
+      "model_sha256": "e2e9f5e7e8784459bf2e2a243133b903b6bc203d6e6dcb22b1d36678dddba2b8",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__101__Stationary/checkpoint_100000.zip"
+    },
+    "revised_specialist__101__Train": {
+      "model_sha256": "2fe887c0a461b6ee6bd71376a27522a431bf36f78aecbcd9fc33fa77628aaafd",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__101__Train/checkpoint_050000.zip"
+    },
+    "revised_specialist__101__Unknown": {
+      "model_sha256": "4c7e8ff2dfc2a48ad6c69a346d102463dd1bfeb7b694a8e2d8026f460f4f491c",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__101__Unknown/checkpoint_010000.zip"
+    },
+    "revised_specialist__202__Bicycle": {
+      "model_sha256": "49fd25d547cf86fa496e5b1808fa5d8a3df30475a5df2d0e87c9bb9b67f79076",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__202__Bicycle/checkpoint_050000.zip"
+    },
+    "revised_specialist__202__Boat": {
+      "model_sha256": "6b447366d8a499d1fd9c38289dd80d221fa6bc081875a78ab5e60927a73fc1cc",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__202__Boat/checkpoint_050000.zip"
+    },
+    "revised_specialist__202__Car": {
+      "model_sha256": "d2a7eee9f9c312f0871264c968090d6ef3403f6cb85b1904a5ca42be9c06a156",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__202__Car/checkpoint_025000.zip"
+    },
+    "revised_specialist__202__Glider": {
+      "model_sha256": "a5f5f5d1f3a5b9cdd7506207a7146706f1cf59ff653309443791f903a5380ba8",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__202__Glider/checkpoint_050000.zip"
+    },
+    "revised_specialist__202__Helicopter": {
+      "model_sha256": "8e6995f7b6b56d1bcfc87de2bfc0b99f0adf6150892ea356c33ee50d09587b09",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__202__Helicopter/checkpoint_100000.zip"
+    },
+    "revised_specialist__202__Hiker": {
+      "model_sha256": "8bb6b8c90afbbb0a44f70d2a5b6acbabc1ccc2abc412d483b627cf2fefcad8f5",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__202__Hiker/checkpoint_100000.zip"
+    },
+    "revised_specialist__202__Hot_Air_Balloon": {
+      "model_sha256": "20407a266b3d4cead09cea6db123b0e0b08f6c7eb617e65251b75b1003eddb1c",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__202__Hot_Air_Balloon/checkpoint_100000.zip"
+    },
+    "revised_specialist__202__Motorcycle": {
+      "model_sha256": "711de5b0fe37dab1a54885316b74ba47bf01ff2128e4536e40f03ccb05870ef4",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__202__Motorcycle/checkpoint_050000.zip"
+    },
+    "revised_specialist__202__Quadcopter": {
+      "model_sha256": "ae5d25c9fcd82fa60af1c1948407f7b6c22ede43077f81d008d88c7dfe1b71cd",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__202__Quadcopter/checkpoint_100000.zip"
+    },
+    "revised_specialist__202__Skydiver": {
+      "model_sha256": "a68b39f6e92c2e45a9c5ea25004cd1b27311f64e3d2cd643762e7e2ffe1d7df8",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__202__Skydiver/checkpoint_100000.zip"
+    },
+    "revised_specialist__202__Squad": {
+      "model_sha256": "e022f6604d61d8e1d4b30717fe9c2dc6cbb9d2b694605e8565d42026857f6f2f",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__202__Squad/checkpoint_050000.zip"
+    },
+    "revised_specialist__202__Stationary": {
+      "model_sha256": "5a66e8e4a8432b1d734b16300273a1f6c483133bcc270a95c05d622a967b66c3",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__202__Stationary/checkpoint_100000.zip"
+    },
+    "revised_specialist__202__Train": {
+      "model_sha256": "7132f8eebd6aa590e591158c84c4dd166c63ebc1a662b84506f255d9a4743350",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__202__Train/checkpoint_050000.zip"
+    },
+    "revised_specialist__202__Unknown": {
+      "model_sha256": "d3464034b1cf61daafb551343aac3eee2ba27124b558785d61f5594ab43d6d2b",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__202__Unknown/checkpoint_010000.zip"
+    },
+    "revised_specialist__21__Bicycle": {
+      "model_sha256": "c19f2512cffa4947ece2e1715c845823d59aca4518480feea7145c080dcf4b35",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__21__Bicycle/checkpoint_050000.zip"
+    },
+    "revised_specialist__21__Boat": {
+      "model_sha256": "7bf79d463b75bd90322eed88065422bfd1fb026fba50fd6d998232234a4fc786",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__21__Boat/checkpoint_050000.zip"
+    },
+    "revised_specialist__21__Car": {
+      "model_sha256": "c6494dd9a6461667adbc631ee5e033dec3e3361c1445aa1928d2309c9899e0c3",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__21__Car/checkpoint_025000.zip"
+    },
+    "revised_specialist__21__Glider": {
+      "model_sha256": "9f9709ccb7f04897dd65467b7eb808ed76949e42d901a7ae14795930ab7f1871",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__21__Glider/checkpoint_050000.zip"
+    },
+    "revised_specialist__21__Helicopter": {
+      "model_sha256": "caefc1a310e1f6655e7dcb0ebbc65c7a6791b40cd92b28f7a767551b226b2692",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__21__Helicopter/checkpoint_100000.zip"
+    },
+    "revised_specialist__21__Hiker": {
+      "model_sha256": "5f0a3fa6dd3a0fe2f0907e35607ceeaee5027fcda8ed2fc236703b3370c972a2",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__21__Hiker/checkpoint_100000.zip"
+    },
+    "revised_specialist__21__Hot_Air_Balloon": {
+      "model_sha256": "4f63c7d80e3c2fd415fb7ae79c236aa31f2d2818cb61c6f1c08c13efe624b655",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__21__Hot_Air_Balloon/checkpoint_100000.zip"
+    },
+    "revised_specialist__21__Motorcycle": {
+      "model_sha256": "a236ed4d3e0ea5d6dcd4dcc9b24b58cad51d488cebf92471ce339931040b3eea",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__21__Motorcycle/checkpoint_050000.zip"
+    },
+    "revised_specialist__21__Quadcopter": {
+      "model_sha256": "a5210b1a01fbde68745a440b635b2cbf68f1dbd4f151f8884b4fd1146d8c9c54",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__21__Quadcopter/checkpoint_100000.zip"
+    },
+    "revised_specialist__21__Skydiver": {
+      "model_sha256": "331027f29f67c0da831af1f3a0cfcda889dcb11b9c1f9a4133e28d3e11cbcaed",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__21__Skydiver/checkpoint_100000.zip"
+    },
+    "revised_specialist__21__Squad": {
+      "model_sha256": "866577377882d5212e6bb97b32ae5604770f208f6f2b57f2788e71f2968a4db8",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__21__Squad/checkpoint_050000.zip"
+    },
+    "revised_specialist__21__Stationary": {
+      "model_sha256": "d4aa925a4e502a64ab7eebc805bf4e5980e59fb7017f61d78a872fa043a31ae0",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__21__Stationary/checkpoint_100000.zip"
+    },
+    "revised_specialist__21__Train": {
+      "model_sha256": "3bac96d5ffaa3fee1b2218de0dcfb486e188c53f7678652719810d604614ae60",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__21__Train/checkpoint_050000.zip"
+    },
+    "revised_specialist__21__Unknown": {
+      "model_sha256": "7622f466467a247151241e9df4ed1fa827733a1db4e27b16f1aead16e85187be",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__21__Unknown/checkpoint_010000.zip"
+    },
+    "revised_specialist__42__Bicycle": {
+      "model_sha256": "0ed3379542c7bc4182a0c6767836267dc58ee56df32471faa411570b0eba8345",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__42__Bicycle/checkpoint_050000.zip"
+    },
+    "revised_specialist__42__Boat": {
+      "model_sha256": "c1d15694ca58fc1963faa2b8e4642dd144dcd40ed17fc054abaa96e917bc078a",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__42__Boat/checkpoint_050000.zip"
+    },
+    "revised_specialist__42__Car": {
+      "model_sha256": "bdce24756a385564206bd23d15ba51f2ec69fe4b59d5863b782ec58331c01bf4",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__42__Car/checkpoint_025000.zip"
+    },
+    "revised_specialist__42__Glider": {
+      "model_sha256": "b2b0d6b93cced5a81ed122a437fbd7c1e388eddc138c035ecc300c09b2682d0e",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__42__Glider/checkpoint_050000.zip"
+    },
+    "revised_specialist__42__Helicopter": {
+      "model_sha256": "5fc893888db1abbc967f6f478be5fe4927388b4525f74c3f81ca4fc67da1f3e5",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__42__Helicopter/checkpoint_100000.zip"
+    },
+    "revised_specialist__42__Hiker": {
+      "model_sha256": "4952de0fc9b4c106cef678a86a0bc5dae8335cc5ac19230eae924f74c8db5219",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__42__Hiker/checkpoint_100000.zip"
+    },
+    "revised_specialist__42__Hot_Air_Balloon": {
+      "model_sha256": "584c582a45990b91bb396a7ad658fa011cf3150bd9f108bbb643996de38ef5ea",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__42__Hot_Air_Balloon/checkpoint_100000.zip"
+    },
+    "revised_specialist__42__Motorcycle": {
+      "model_sha256": "0fa5b890a6dcb73ec38df106d36f7bbf8462c2634b93fff50a80b29588b75fb7",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__42__Motorcycle/checkpoint_050000.zip"
+    },
+    "revised_specialist__42__Quadcopter": {
+      "model_sha256": "a3748a6e99a53e6d585380fa57ac6e5ab5e768c83f2d1e112e284957e02482c6",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__42__Quadcopter/checkpoint_100000.zip"
+    },
+    "revised_specialist__42__Skydiver": {
+      "model_sha256": "b278220e92c8d332e6b30a309b8c2a405ff4c6796cf27df82e4a47f26a4e4b0c",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__42__Skydiver/checkpoint_100000.zip"
+    },
+    "revised_specialist__42__Squad": {
+      "model_sha256": "433ec901bf9ff0fef6d7cf94daf1d4021aa78f3eb64640f866dcc85d85f621c2",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__42__Squad/checkpoint_050000.zip"
+    },
+    "revised_specialist__42__Stationary": {
+      "model_sha256": "8586bdabb236e9a507665e83a3165c5e37fc3d7bceaca412d24711ccd13c66b3",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__42__Stationary/checkpoint_100000.zip"
+    },
+    "revised_specialist__42__Train": {
+      "model_sha256": "47cb2edca56d35a831fb96a3842f96960553718e0ea7082556a137880df6b7d0",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__42__Train/checkpoint_050000.zip"
+    },
+    "revised_specialist__42__Unknown": {
+      "model_sha256": "ef66449c53400fa0bc2b2685ed7d956105f5b6f3aa93997a3c580a181c3ee645",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__42__Unknown/checkpoint_010000.zip"
+    },
+    "revised_specialist__7__Bicycle": {
+      "model_sha256": "485185b05adf2982b3c1b1925882e7853434271bee8a171e39c34d2413ea1919",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__7__Bicycle/checkpoint_050000.zip"
+    },
+    "revised_specialist__7__Boat": {
+      "model_sha256": "1a0fed794b96678f89bd17a736f8bdae01442e635c233b5363be44d4b47819c7",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__7__Boat/checkpoint_050000.zip"
+    },
+    "revised_specialist__7__Car": {
+      "model_sha256": "a9cfbb48ad2cf8412bbdd6e5cc794f687793b454a369ef14916e30eeeb875a2a",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__7__Car/checkpoint_025000.zip"
+    },
+    "revised_specialist__7__Glider": {
+      "model_sha256": "8f6937575581a4f7317caa854295c63691ab1bb48ed7f870f3824dbfb3eb6a9a",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__7__Glider/checkpoint_050000.zip"
+    },
+    "revised_specialist__7__Helicopter": {
+      "model_sha256": "df12d129a8c441fabea815636b8f9e4915f0bd5e0bced6a7574db4cc93248f33",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__7__Helicopter/checkpoint_100000.zip"
+    },
+    "revised_specialist__7__Hiker": {
+      "model_sha256": "71f2ed389909ad8e7a388ee733f112c92f5b9084d1071d4b4ffec389ec12e358",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__7__Hiker/checkpoint_100000.zip"
+    },
+    "revised_specialist__7__Hot_Air_Balloon": {
+      "model_sha256": "32ae8b80c2677fbc69a22a341dd3378b79f0782ebd690cb52ff97b7dde973089",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__7__Hot_Air_Balloon/checkpoint_100000.zip"
+    },
+    "revised_specialist__7__Motorcycle": {
+      "model_sha256": "1d874ba518b7ffdcce2dc2f7b738cceea4faaf2db017190f4243af68c8f420cb",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__7__Motorcycle/checkpoint_050000.zip"
+    },
+    "revised_specialist__7__Quadcopter": {
+      "model_sha256": "402071cf4826734a690d0952faa7d3454cc245981194a9a578f5bb632e51deff",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__7__Quadcopter/checkpoint_100000.zip"
+    },
+    "revised_specialist__7__Skydiver": {
+      "model_sha256": "5a9224593fdd1dc07707b90307d0f7583323651f010f49e50e0b5dc563c1b532",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__7__Skydiver/checkpoint_100000.zip"
+    },
+    "revised_specialist__7__Squad": {
+      "model_sha256": "de1f1e1aa0e8d83cf320a681f00269634dcbab6e017d15271dc317bbe0ef533a",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5_mix20__7__Squad/checkpoint_050000.zip"
+    },
+    "revised_specialist__7__Stationary": {
+      "model_sha256": "56efe5de41113935207a4491916d4f378889114c21276aad6e86de95ab7d60bb",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__7__Stationary/checkpoint_100000.zip"
+    },
+    "revised_specialist__7__Train": {
+      "model_sha256": "21301c0551bb24ba5ba713e83397bb3b938ff00286ebb8657a51499a82312283",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr3e5__7__Train/checkpoint_050000.zip"
+    },
+    "revised_specialist__7__Unknown": {
+      "model_sha256": "2ccac5a978908ab8a3a91bde3b145e179503cc5e44c4df8d01625dd775d08f94",
+      "relative_model_path": "results/new/bounded_15min_design/step89fg_final_specialist_campaign/jobs/lr1e5__7__Unknown/checkpoint_010000.zip"
+    },
+    "targeted_parent__101": {
+      "model_sha256": "84b4a76db27326eb44622c92d7e2dc18816f88afcac5d60e6d4cca8ac9536c60",
+      "relative_model_path": "results/new/bounded_15min_design/step89e2_targeted_universal_pilot/jobs/aerial50_lr1e5__101/checkpoint_100000.zip"
+    },
+    "targeted_parent__202": {
+      "model_sha256": "c4840fe66660ca184fd4fa3f4148c1b2ceae982a34cd4aa8529504fd7690c3ea",
+      "relative_model_path": "results/new/bounded_15min_design/step89e2_targeted_universal_pilot/jobs/aerial50_lr1e5__202/checkpoint_100000.zip"
+    },
+    "targeted_parent__21": {
+      "model_sha256": "a34decf1f9119b65e226f82396177eb3210d6e8746e69bd255914fb06a406eef",
+      "relative_model_path": "results/new/bounded_15min_design/step89e2_targeted_universal_pilot/jobs/aerial50_lr1e5__21/checkpoint_100000.zip"
+    },
+    "targeted_parent__42": {
+      "model_sha256": "5af99c277aff476ae0c767788835da91b84d1388b4a570a06d7cbca57497aa4f",
+      "relative_model_path": "results/new/bounded_15min_design/step89e2_targeted_universal_pilot/jobs/aerial50_lr1e5__42/checkpoint_100000.zip"
+    },
+    "targeted_parent__7": {
+      "model_sha256": "bf6d95484d1f33a44e465aa82c1e73e6a1416ea21fcd15d7349221f7aabed5ac",
+      "relative_model_path": "results/new/bounded_15min_design/step89e2_targeted_universal_pilot/jobs/aerial50_lr1e5__7/checkpoint_100000.zip"
+    }
+  },
+  "old_validation_sha256": "590170fa0151ee7cbfdf04b32ebfdfb6ab139d692b4df1a60f0724fad6202257",
+  "paths": 14000,
+  "selection": "NONE; selected 89FG models fixed before evaluation; no parent fallback",
+  "source_sha256": "fe2215e009db9ed8fe418f8b37dd6f669ebd683cf94a731d11b8947e0c700a52",
+  "status": "STEP89H FIXED DEVELOPMENT PROTOCOL",
+  "test_arrays_opened": 0,
+  "test_metrics_opened": 0,
+  "validation_catalog_sha256": "872e71304c119d8ebf189cf869d1c2f840035dd51aa55ff26628c06b764e5ec4",
+  "workers": 4
+}

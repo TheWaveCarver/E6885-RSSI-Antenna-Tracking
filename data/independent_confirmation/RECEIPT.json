@@ -1,0 +1,47 @@
+{
+  "confirmation_protocol_sha256": "d0f082b66d31d384d8ce737be2127508596b3a088d4216bd489276feb27acded",
+  "decisions": 44100000,
+  "episodes": 147000,
+  "family_episodes": {
+    "OriginalSpecialist_recovery": 35000,
+    "OriginalUniversal_recovery": 35000,
+    "Probe25_recovery": 7000,
+    "RevisedSpecialist_recovery": 35000,
+    "RevisedUniversal_recovery": 35000
+  },
+  "limitations": [
+    "Fresh paths from same synthetic generator distribution, not real-world validation.",
+    "No model selection or tuning on fresh results.",
+    "True category supplied externally for specialist routing.",
+    "Decision endpoint pointing error <=3 degrees, not measured RF link availability.",
+    "One paired reset per path, five fixed training seeds; bootstrap conditional on these seeds; category comparisons descriptive."
+  ],
+  "models": 150,
+  "models_trained": 0,
+  "old_test_arrays_opened": 0,
+  "old_test_metrics_opened": 0,
+  "output_sha256": {
+    "CATEGORY_SUMMARY.csv": "a6c60616ecd54d3ac2b2b14d312f3ca5bfe7ace317845cabfc36832cab2ec6f7",
+    "CONFIRMATION_CONTRASTS.csv": "b03dadada0af8110948a6f7efa2cdfc411418cab66a33fcd05cfcfd170fee701",
+    "EVALUATION_PROTOCOL_LOCK.json": "10ac9ce4b84315758f675b17f6dbba91ef3feddb3cb9a800b95e7be2569e91b8",
+    "FRESH_CONFIRMATION_EPISODES.csv": "e4360ae58927f6970321b7db171b9c5f488b9bf59a5740eacc0ec713b4736525",
+    "PAIRED_CONFIRMATION_PATHS.csv": "2cfd72f16a17b8a4b64ae92bc5eff143ba8a62a6285677f0159314419c432647",
+    "SEED_SUMMARY.csv": "03fa6d377e2caef4d2cec74b3e8d2e859dcd4a75e4db7492171e083065c626d7"
+  },
+  "path_result_chain_sha256": "dc0f49f7d19b773c2eac88f8dba8afc98818138b10275f026d3580734eb2b84c",
+  "paths": 7000,
+  "positive_categories": 12,
+  "primary": {
+    "ci95_high_pp": 2.655192142857144,
+    "ci95_low_pp": 2.2681135714285725,
+    "contrast": "RevisedSpecialist_recovery minus RevisedUniversal_recovery",
+    "mean_difference_pp": 2.459761904761904,
+    "name": "ALL",
+    "paths": 7000,
+    "primary": true,
+    "scope": "overall",
+    "win_pct": 58.07142857142856
+  },
+  "protocol_sha256": "10ac9ce4b84315758f675b17f6dbba91ef3feddb3cb9a800b95e7be2569e91b8",
+  "status": "STEP90C INDEPENDENT CONFIRMATION PASS"
+}

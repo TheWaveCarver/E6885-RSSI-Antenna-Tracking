@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.synctex.gz
+documentation/latex/*/main.pdf
+documentation/latex/*/official_template.pdf
+# Large local artifacts (kept outside the repository)
+*.npz.partial
+E6885_Full_Local_Research_Archive*.zip

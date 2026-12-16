@@ -1,0 +1,76 @@
+scope,name,contrast,paths,mean_difference_pp,ci95_low_pp,ci95_high_pp,win_pct,primary
+overall,ALL,RevisedSpecialist_recovery minus RevisedUniversal_recovery,7000,2.459761904761904,2.2681135714285725,2.655192142857144,58.07142857142856,True
+category,Bicycle,RevisedSpecialist_recovery minus RevisedUniversal_recovery,500,1.7658666666666663,,,54.800000000000004,True
+category,Boat,RevisedSpecialist_recovery minus RevisedUniversal_recovery,500,2.4236,,,57.8,True
+category,Car,RevisedSpecialist_recovery minus RevisedUniversal_recovery,500,1.4219999999999993,,,53.2,True
+category,Glider,RevisedSpecialist_recovery minus RevisedUniversal_recovery,500,-0.6224000000000001,,,43.8,True
+category,Helicopter,RevisedSpecialist_recovery minus RevisedUniversal_recovery,500,0.16773333333333393,,,56.99999999999999,True
+category,Hiker,RevisedSpecialist_recovery minus RevisedUniversal_recovery,500,5.003466666666667,,,66.8,True
+category,Hot Air Balloon,RevisedSpecialist_recovery minus RevisedUniversal_recovery,500,2.7006666666666668,,,68.4,True
+category,Motorcycle,RevisedSpecialist_recovery minus RevisedUniversal_recovery,500,3.996666666666667,,,67.80000000000001,True
+category,Quadcopter,RevisedSpecialist_recovery minus RevisedUniversal_recovery,500,0.907333333333334,,,45.800000000000004,True
+category,Skydiver,RevisedSpecialist_recovery minus RevisedUniversal_recovery,500,1.1835999999999998,,,50.0,True
+category,Squad,RevisedSpecialist_recovery minus RevisedUniversal_recovery,500,6.257066666666668,,,71.39999999999999,True
+category,Stationary,RevisedSpecialist_recovery minus RevisedUniversal_recovery,500,5.3537333333333335,,,74.0,True
+category,Train,RevisedSpecialist_recovery minus RevisedUniversal_recovery,500,5.376399999999999,,,71.2,True
+category,Unknown,RevisedSpecialist_recovery minus RevisedUniversal_recovery,500,-1.4990666666666665,,,31.0,True
+overall,ALL,RevisedUniversal_recovery minus Probe25_recovery,7000,23.737400000000004,23.2666819047619,24.21284119047619,86.5285714285714,False
+category,Bicycle,RevisedUniversal_recovery minus Probe25_recovery,500,30.713466666666672,,,96.0,False
+category,Boat,RevisedUniversal_recovery minus Probe25_recovery,500,30.854,,,96.0,False
+category,Car,RevisedUniversal_recovery minus Probe25_recovery,500,30.431733333333334,,,98.4,False
+category,Glider,RevisedUniversal_recovery minus Probe25_recovery,500,-4.1525333333333325,,,37.2,False
+category,Helicopter,RevisedUniversal_recovery minus Probe25_recovery,500,23.7344,,,83.0,False
+category,Hiker,RevisedUniversal_recovery minus Probe25_recovery,500,27.090533333333333,,,94.0,False
+category,Hot Air Balloon,RevisedUniversal_recovery minus Probe25_recovery,500,4.1644000000000005,,,62.0,False
+category,Motorcycle,RevisedUniversal_recovery minus Probe25_recovery,500,29.6668,,,96.39999999999999,False
+category,Quadcopter,RevisedUniversal_recovery minus Probe25_recovery,500,33.15466666666667,,,98.2,False
+category,Skydiver,RevisedUniversal_recovery minus Probe25_recovery,500,25.6228,,,87.0,False
+category,Squad,RevisedUniversal_recovery minus Probe25_recovery,500,26.953200000000006,,,90.8,False
+category,Stationary,RevisedUniversal_recovery minus Probe25_recovery,500,23.31986666666667,,,92.0,False
+category,Train,RevisedUniversal_recovery minus Probe25_recovery,500,28.98573333333333,,,98.2,False
+category,Unknown,RevisedUniversal_recovery minus Probe25_recovery,500,21.784533333333332,,,82.19999999999999,False
+overall,ALL,RevisedUniversal_recovery minus OriginalUniversal_recovery,7000,3.3317523809523815,3.0803521428571434,3.5865452380952383,64.42857142857143,False
+category,Bicycle,RevisedUniversal_recovery minus OriginalUniversal_recovery,500,-2.1885333333333326,,,48.199999999999996,False
+category,Boat,RevisedUniversal_recovery minus OriginalUniversal_recovery,500,-2.212133333333333,,,49.0,False
+category,Car,RevisedUniversal_recovery minus OriginalUniversal_recovery,500,-1.8696000000000004,,,46.6,False
+category,Glider,RevisedUniversal_recovery minus OriginalUniversal_recovery,500,13.073066666666666,,,97.2,False
+category,Helicopter,RevisedUniversal_recovery minus OriginalUniversal_recovery,500,12.67,,,87.8,False
+category,Hiker,RevisedUniversal_recovery minus OriginalUniversal_recovery,500,-3.1388000000000007,,,51.2,False
+category,Hot Air Balloon,RevisedUniversal_recovery minus OriginalUniversal_recovery,500,18.112800000000004,,,94.8,False
+category,Motorcycle,RevisedUniversal_recovery minus OriginalUniversal_recovery,500,-1.9305333333333343,,,46.800000000000004,False
+category,Quadcopter,RevisedUniversal_recovery minus OriginalUniversal_recovery,500,1.6306666666666665,,,66.60000000000001,False
+category,Skydiver,RevisedUniversal_recovery minus OriginalUniversal_recovery,500,3.889333333333334,,,72.39999999999999,False
+category,Squad,RevisedUniversal_recovery minus OriginalUniversal_recovery,500,-2.7230666666666665,,,53.800000000000004,False
+category,Stationary,RevisedUniversal_recovery minus OriginalUniversal_recovery,500,-1.8836,,,58.4,False
+category,Train,RevisedUniversal_recovery minus OriginalUniversal_recovery,500,-2.1612,,,41.8,False
+category,Unknown,RevisedUniversal_recovery minus OriginalUniversal_recovery,500,15.376133333333335,,,87.4,False
+overall,ALL,RevisedSpecialist_recovery minus OriginalSpecialist_recovery,7000,6.1385619047619056,5.923712857142858,6.3503759523809515,73.77142857142857,False
+category,Bicycle,RevisedSpecialist_recovery minus OriginalSpecialist_recovery,500,6.8533333333333335,,,83.2,False
+category,Boat,RevisedSpecialist_recovery minus OriginalSpecialist_recovery,500,4.646533333333334,,,63.4,False
+category,Car,RevisedSpecialist_recovery minus OriginalSpecialist_recovery,500,11.189733333333335,,,80.60000000000001,False
+category,Glider,RevisedSpecialist_recovery minus OriginalSpecialist_recovery,500,2.468,,,60.0,False
+category,Helicopter,RevisedSpecialist_recovery minus OriginalSpecialist_recovery,500,-2.440799999999999,,,48.8,False
+category,Hiker,RevisedSpecialist_recovery minus OriginalSpecialist_recovery,500,7.624533333333335,,,89.60000000000001,False
+category,Hot Air Balloon,RevisedSpecialist_recovery minus OriginalSpecialist_recovery,500,6.499866666666667,,,73.6,False
+category,Motorcycle,RevisedSpecialist_recovery minus OriginalSpecialist_recovery,500,9.9312,,,85.8,False
+category,Quadcopter,RevisedSpecialist_recovery minus OriginalSpecialist_recovery,500,13.826,,,98.0,False
+category,Skydiver,RevisedSpecialist_recovery minus OriginalSpecialist_recovery,500,6.035466666666667,,,85.6,False
+category,Squad,RevisedSpecialist_recovery minus OriginalSpecialist_recovery,500,13.221866666666669,,,87.2,False
+category,Stationary,RevisedSpecialist_recovery minus OriginalSpecialist_recovery,500,1.5701333333333338,,,65.60000000000001,False
+category,Train,RevisedSpecialist_recovery minus OriginalSpecialist_recovery,500,7.159066666666666,,,77.4,False
+category,Unknown,RevisedSpecialist_recovery minus OriginalSpecialist_recovery,500,-2.6450666666666676,,,34.0,False
+overall,ALL,RevisedSpecialist_recovery minus Probe25_recovery,7000,26.197161904761906,25.72358714285714,26.667877380952383,87.0857142857143,False
+category,Bicycle,RevisedSpecialist_recovery minus Probe25_recovery,500,32.47933333333334,,,93.0,False
+category,Boat,RevisedSpecialist_recovery minus Probe25_recovery,500,33.27760000000001,,,97.8,False
+category,Car,RevisedSpecialist_recovery minus Probe25_recovery,500,31.853733333333334,,,99.2,False
+category,Glider,RevisedSpecialist_recovery minus Probe25_recovery,500,-4.774933333333334,,,35.6,False
+category,Helicopter,RevisedSpecialist_recovery minus Probe25_recovery,500,23.902133333333335,,,81.8,False
+category,Hiker,RevisedSpecialist_recovery minus Probe25_recovery,500,32.094,,,93.0,False
+category,Hot Air Balloon,RevisedSpecialist_recovery minus Probe25_recovery,500,6.865066666666667,,,64.0,False
+category,Motorcycle,RevisedSpecialist_recovery minus Probe25_recovery,500,33.663466666666665,,,98.8,False
+category,Quadcopter,RevisedSpecialist_recovery minus Probe25_recovery,500,34.062,,,98.2,False
+category,Skydiver,RevisedSpecialist_recovery minus Probe25_recovery,500,26.8064,,,89.4,False
+category,Squad,RevisedSpecialist_recovery minus Probe25_recovery,500,33.21026666666667,,,96.0,False
+category,Stationary,RevisedSpecialist_recovery minus Probe25_recovery,500,28.673600000000008,,,92.80000000000001,False
+category,Train,RevisedSpecialist_recovery minus Probe25_recovery,500,34.36213333333334,,,98.2,False
+category,Unknown,RevisedSpecialist_recovery minus Probe25_recovery,500,20.285466666666668,,,81.39999999999999,False

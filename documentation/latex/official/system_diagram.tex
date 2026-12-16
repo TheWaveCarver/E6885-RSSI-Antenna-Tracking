@@ -1,0 +1,17 @@
+\begin{tikzpicture}[font=\scriptsize, >=Stealth,
+  blk/.style={draw, rounded corners=2pt, align=center, text width=2.1cm, minimum height=0.8cm, inner sep=2pt},
+  lbl/.style={font=\tiny, inner sep=1pt}]
+\node[blk, fill=gray!8] (tgt) at (0,0) {Target motion\\(14 categories)};
+\node[blk, fill=gray!8] (rf) at (2.95,0) {RF model: range\\and beam loss, noise};
+\node[blk, fill=blue!7] (obs) at (5.9,0) {4-frame history\\(28 features)};
+\node[blk, fill=blue!14] (pol) at (5.9,-1.5) {DQN (25 actions)\\or probe-and-select};
+\node[blk, fill=orange!14] (rec) at (2.95,-1.5) {Recovery sweep\\if RSSI at floor};
+\node[blk, fill=gray!8] (mot) at (0,-1.5) {Motors\\$2^\circ$/s az, $1^\circ$/s el};
+\draw[->] (tgt) -- node[lbl, above]{path} (rf);
+\draw[->] (rf) -- node[lbl, above]{RSSI} (obs);
+\draw[->] (obs) -- node[lbl, right]{every 3 s} (pol);
+\draw[->] (pol) -- node[lbl, above]{action} (rec);
+\draw[->] (rec) -- node[lbl, above]{move} (mot);
+\draw[->] (mot.north east) -- node[lbl, left, pos=0.45]{pointing} (rf.south west);
+\draw[->, dashed, gray] (rf.south east) -- node[lbl, right, pos=0.5, text=gray]{reward} (pol.north west);
+\end{tikzpicture}

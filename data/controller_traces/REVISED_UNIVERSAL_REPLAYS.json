@@ -1,0 +1,88 @@
+{
+  "description": "Revised universal policy (U) replayed on the two traced development episodes with code/trace_episode.py and antenna_tracking.numpy_policy. Model hashes match the targeted_parent entries in data/independent_confirmation/EVALUATION_PROTOCOL_LOCK.json. Recorded values come from data/full_validation/REVISED_VALIDATION_EPISODES.csv.",
+  "episodes": [
+    {
+      "path_seed": 2176483661,
+      "model_seed": 7,
+      "model_sha256": "bf6d95484d1f33a44e465aa82c1e73e6a1416ea21fcd15d7349221f7aabed5ac",
+      "replayed_within_3deg_pct": 28.3333,
+      "recorded_within_3deg_pct": 28.33333333333333,
+      "matches_recorded": true
+    },
+    {
+      "path_seed": 2176483661,
+      "model_seed": 21,
+      "model_sha256": "a34decf1f9119b65e226f82396177eb3210d6e8746e69bd255914fb06a406eef",
+      "replayed_within_3deg_pct": 33.6667,
+      "recorded_within_3deg_pct": 33.666666666666664,
+      "matches_recorded": true
+    },
+    {
+      "path_seed": 2176483661,
+      "model_seed": 42,
+      "model_sha256": "5af99c277aff476ae0c767788835da91b84d1388b4a570a06d7cbca57497aa4f",
+      "replayed_within_3deg_pct": 18.3333,
+      "recorded_within_3deg_pct": 18.33333333333333,
+      "matches_recorded": true
+    },
+    {
+      "path_seed": 2176483661,
+      "model_seed": 101,
+      "model_sha256": "84b4a76db27326eb44622c92d7e2dc18816f88afcac5d60e6d4cca8ac9536c60",
+      "replayed_within_3deg_pct": 30.0,
+      "recorded_within_3deg_pct": 30.0,
+      "matches_recorded": true
+    },
+    {
+      "path_seed": 2176483661,
+      "model_seed": 202,
+      "model_sha256": "c4840fe66660ca184fd4fa3f4148c1b2ceae982a34cd4aa8529504fd7690c3ea",
+      "replayed_within_3deg_pct": 16.6667,
+      "recorded_within_3deg_pct": 25.0,
+      "matches_recorded": false
+    },
+    {
+      "path_seed": 2182483678,
+      "model_seed": 7,
+      "model_sha256": "bf6d95484d1f33a44e465aa82c1e73e6a1416ea21fcd15d7349221f7aabed5ac",
+      "replayed_within_3deg_pct": 29.3333,
+      "recorded_within_3deg_pct": 29.33333333333333,
+      "matches_recorded": true
+    },
+    {
+      "path_seed": 2182483678,
+      "model_seed": 21,
+      "model_sha256": "a34decf1f9119b65e226f82396177eb3210d6e8746e69bd255914fb06a406eef",
+      "replayed_within_3deg_pct": 39.0,
+      "recorded_within_3deg_pct": 39.0,
+      "matches_recorded": true
+    },
+    {
+      "path_seed": 2182483678,
+      "model_seed": 42,
+      "model_sha256": "5af99c277aff476ae0c767788835da91b84d1388b4a570a06d7cbca57497aa4f",
+      "replayed_within_3deg_pct": 31.3333,
+      "recorded_within_3deg_pct": 31.333333333333336,
+      "matches_recorded": true
+    },
+    {
+      "path_seed": 2182483678,
+      "model_seed": 101,
+      "model_sha256": "84b4a76db27326eb44622c92d7e2dc18816f88afcac5d60e6d4cca8ac9536c60",
+      "replayed_within_3deg_pct": 29.3333,
+      "recorded_within_3deg_pct": 29.33333333333333,
+      "matches_recorded": true
+    },
+    {
+      "path_seed": 2182483678,
+      "model_seed": 202,
+      "model_sha256": "c4840fe66660ca184fd4fa3f4148c1b2ceae982a34cd4aa8529504fd7690c3ea",
+      "replayed_within_3deg_pct": 16.0,
+      "recorded_within_3deg_pct": 16.0,
+      "matches_recorded": true
+    }
+  ],
+  "output_sha256": {
+    "REVISED_UNIVERSAL_REPLAYS.csv": "b1ba57e357a04a2d4537d2c1c1ea86292055509d114ada9ff2469472aed9aeb2"
+  }
+}

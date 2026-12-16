@@ -1,0 +1,30 @@
+{
+  "elapsed_s": 941.4965675410349,
+  "evaluation_episodes": 34500,
+  "jobs": 105,
+  "limitations": [
+    "Exploratory development selection; full validation and fresh independent confirmation still required.",
+    "One common targeted100k universal parent family.",
+    "Category-specific model routing requires known category externally.",
+    "Selected best nonzero checkpoint even if inferior to parent; no fallback counted as specialist.",
+    "Additional fine-tuning configurations only for seven weak pilot categories.",
+    "Completed jobs resumable; unfinished jobs restart."
+  ],
+  "output_sha256": {
+    "FINAL_SPECIALIST_EPISODES.csv": "a020f9379a2a5de98942e4fea091db420854424538799470afdfd7183928ce22",
+    "PROTOCOL.json": "799067590f691858b70a54c7b0cd45f4cccd8b1593ba79d40707070353e1885f",
+    "SELECTED_SPECIALISTS.json": "f9ee343f1298d01797776f77c610d446cad987d695d04388ad8bec4b9ea18a6c"
+  },
+  "protocol_sha256": "799067590f691858b70a54c7b0cd45f4cccd8b1593ba79d40707070353e1885f",
+  "seeds": [
+    7,
+    21,
+    42,
+    101,
+    202
+  ],
+  "status": "STEP89FG SPECIALIST CAMPAIGN PASS",
+  "test_arrays_opened": 0,
+  "test_metrics_opened": 0,
+  "training_decisions": 10500000
+}

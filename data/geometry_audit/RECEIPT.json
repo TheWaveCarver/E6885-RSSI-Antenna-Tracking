@@ -1,0 +1,38 @@
+{
+  "aerial_replay_status": {
+    "match": 3000,
+    "not_applicable": 11000
+  },
+  "aerial_replays": 3000,
+  "categories": 14,
+  "elapsed_s": 38.74364487500861,
+  "limitations": [
+    "Exploratory correlations, not causal tests.",
+    "Geometry from frozen sampled XYZ; acceleration numerical derivative.",
+    "Vertical position is relative to the simulation reference, not verified above-ground height.",
+    "Aerial replay checks intrinsic generation, altitude and horizontal speed preservation, not real-world fidelity.",
+    "Hypothetical aligned RF/clip features exclude noise and controller error.",
+    "TEST already observed in original study; no TEST arrays or metrics opened here."
+  ],
+  "models_trained": 0,
+  "output_sha256": {
+    "EXPLORATORY_CORRELATIONS.csv": "891d507751ae2c36440816242e43106ab5126c07854d6da9bb26e6d896346c6e",
+    "GEOMETRY_GROUP_SUMMARY.csv": "96b96e19af06a5e743359e2f9cd46a1a63406d54d83a3a61784857486d9ae113",
+    "STEP89B_TRACE_SAMPLE_460.csv": "253ed3f51d245f47bf420ce16a048e1b30bb1decce3a371745c7755a2d24ba04",
+    "VALIDATION_GEOMETRY_AND_SCORES.csv": "10f3ba13cd717f014777e755e6257182a99c8ce07ae499237bcdd0e2c4f47d09",
+    "glider_geometry.png": "4ac25730e739e9fe7c82a56c4d490a932b02c773a3ce9602b302ef9ac370ae4a",
+    "hot_air_balloon_geometry.png": "7e7c011aee808529a9fb409b9aed37388825281a4d0b0964f3d8cf7da1f2f39d",
+    "skydiver_geometry.png": "8e2d977ffcac031599ef1dcf3a9bc5ebfc247bdb45161e71835e30243c17a032"
+  },
+  "policy_evaluations": 0,
+  "source_sha256": "7b956e49e602628c454b2168f7e8c4aa283def6eeeaf910a94fa972c32b726a3",
+  "status": "STEP89A DIAGNOSTICS COMPLETE",
+  "subtypes": 46,
+  "test_arrays_opened": 0,
+  "test_metrics_opened": 0,
+  "trace_sample_paths": 460,
+  "train_arrays_opened": 0,
+  "validation_catalog_sha256": "872e71304c119d8ebf189cf869d1c2f840035dd51aa55ff26628c06b764e5ec4",
+  "validation_metrics_sha256": "590170fa0151ee7cbfdf04b32ebfdfb6ab139d692b4df1a60f0724fad6202257",
+  "validation_paths": 14000
+}

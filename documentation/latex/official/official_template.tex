@@ -1,0 +1,32 @@
+% Driver for the official ICML 2026 style kit
+% (https://media.icml.cc/Conferences/ICML2026/Styles/icml2026.zip).
+% Put icml2026.sty, icml2026.bst, algorithm.sty, algorithmic.sty and fancyhdr.sty
+% from the kit next to this file and compile it twice with pdflatex.
+% Check that the Conclusion still ends on or before page 5.
+\documentclass{article}
+\usepackage{hyperref}
+\usepackage[accepted]{icml2026}
+\input{common}
+\icmltitlerunning{RSSI-Based Antenna Tracking with Deep Q-Learning}
+\begin{document}
+\twocolumn[
+\icmltitle{Reinforcement Learning for RSSI-Based Pointing Control\\of a Mechanically Steered Directional Antenna}
+\begin{icmlauthorlist}
+\icmlauthor{Tyler Carrara}{columbia}
+\end{icmlauthorlist}
+\icmlaffiliation{columbia}{Department of Electrical Engineering, Columbia University, New York, NY, USA}
+\icmlcorrespondingauthor{Tyler Carrara}{tc3351@columbia.edu}
+\vskip 0.3in
+]
+% Replace the conference notice with a course-report line, if the kit uses this macro name.
+\makeatletter\@ifundefined{Notice@String}{}{\gdef\Notice@String{ELEN E6885 final project report, December 2026. Code and data: \url{\repourl}.}}\makeatother
+\printAffiliationsAndNotice{}
+\begin{abstract}\input{abstract}\end{abstract}
+\input{body}
+\clearpage
+\input{references}
+\clearpage
+\onecolumn
+\appendix
+\input{appendix}
+\end{document}

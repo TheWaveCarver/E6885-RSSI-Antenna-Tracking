@@ -1,0 +1,302 @@
+{
+  "elapsed_s": 1879.9206858329708,
+  "evaluation_episodes": 69000,
+  "jobs": 75,
+  "limitations": [
+    "Development validation, not fresh confirmation; fixed 300k horizon, no checkpoint selection.",
+    "Budget-matched universal continuation uses same epsilon and optimizer settings.",
+    "Final reproduction weights compared but bitwise equality may depend on ML runtime.",
+    "All 75 jobs independently restart if interrupted; checkpoints not resumable within job."
+  ],
+  "original_weight_parity": {
+    "specialist__101__Bicycle": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__101__Boat": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__101__Car": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__101__Glider": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__101__Helicopter": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__101__Hiker": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__101__Hot_Air_Balloon": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__101__Motorcycle": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__101__Quadcopter": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__101__Skydiver": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__101__Squad": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__101__Stationary": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__101__Train": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__101__Unknown": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__202__Bicycle": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__202__Boat": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__202__Car": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__202__Glider": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__202__Helicopter": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__202__Hiker": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__202__Hot_Air_Balloon": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__202__Motorcycle": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__202__Quadcopter": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__202__Skydiver": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__202__Squad": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__202__Stationary": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__202__Train": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__202__Unknown": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__21__Bicycle": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__21__Boat": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__21__Car": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__21__Glider": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__21__Helicopter": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__21__Hiker": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__21__Hot_Air_Balloon": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__21__Motorcycle": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__21__Quadcopter": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__21__Skydiver": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__21__Squad": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__21__Stationary": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__21__Train": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__21__Unknown": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__42__Bicycle": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__42__Boat": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__42__Car": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__42__Glider": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__42__Helicopter": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__42__Hiker": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__42__Hot_Air_Balloon": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__42__Motorcycle": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__42__Quadcopter": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__42__Skydiver": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__42__Squad": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__42__Stationary": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__42__Train": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__42__Unknown": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__7__Bicycle": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__7__Boat": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__7__Car": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__7__Glider": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__7__Helicopter": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__7__Hiker": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__7__Hot_Air_Balloon": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__7__Motorcycle": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__7__Quadcopter": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__7__Skydiver": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__7__Squad": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__7__Stationary": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__7__Train": {
+      "exact": true,
+      "max_abs": 0.0
+    },
+    "specialist__7__Unknown": {
+      "exact": true,
+      "max_abs": 0.0
+    }
+  },
+  "output_sha256": {
+    "LEARNING_CURVE_EPISODES.csv": "ef7f8df18ff8e1d282a8730e3c9944975e6c20626e6bec5b034cae726a3545b5",
+    "PROTOCOL.json": "e9f197c07cc558081e060aa01ef8540ff43a64633209d1fb427ce07c99e95eb4"
+  },
+  "protocol_sha256": "e9f197c07cc558081e060aa01ef8540ff43a64633209d1fb427ce07c99e95eb4",
+  "status": "STEP89C DEVELOPMENT CURVES PASS",
+  "test_arrays_opened": 0,
+  "test_metrics_opened": 0,
+  "training_decisions": 22500000
+}

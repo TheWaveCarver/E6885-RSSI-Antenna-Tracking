@@ -1,0 +1,294 @@
+{
+  "elapsed_s": 1100.3286672499962,
+  "episode_mix_counts": {
+    "lr1e5__21__Bicycle": {},
+    "lr1e5__21__Boat": {},
+    "lr1e5__21__Car": {},
+    "lr1e5__21__Glider": {},
+    "lr1e5__21__Helicopter": {},
+    "lr1e5__21__Hiker": {},
+    "lr1e5__21__Hot_Air_Balloon": {},
+    "lr1e5__21__Motorcycle": {},
+    "lr1e5__21__Quadcopter": {},
+    "lr1e5__21__Skydiver": {},
+    "lr1e5__21__Squad": {},
+    "lr1e5__21__Stationary": {},
+    "lr1e5__21__Train": {},
+    "lr1e5__21__Unknown": {},
+    "lr1e5__42__Bicycle": {},
+    "lr1e5__42__Boat": {},
+    "lr1e5__42__Car": {},
+    "lr1e5__42__Glider": {},
+    "lr1e5__42__Helicopter": {},
+    "lr1e5__42__Hiker": {},
+    "lr1e5__42__Hot_Air_Balloon": {},
+    "lr1e5__42__Motorcycle": {},
+    "lr1e5__42__Quadcopter": {},
+    "lr1e5__42__Skydiver": {},
+    "lr1e5__42__Squad": {},
+    "lr1e5__42__Stationary": {},
+    "lr1e5__42__Train": {},
+    "lr1e5__42__Unknown": {},
+    "lr1e5__7__Bicycle": {},
+    "lr1e5__7__Boat": {},
+    "lr1e5__7__Car": {},
+    "lr1e5__7__Glider": {},
+    "lr1e5__7__Helicopter": {},
+    "lr1e5__7__Hiker": {},
+    "lr1e5__7__Hot_Air_Balloon": {},
+    "lr1e5__7__Motorcycle": {},
+    "lr1e5__7__Quadcopter": {},
+    "lr1e5__7__Skydiver": {},
+    "lr1e5__7__Squad": {},
+    "lr1e5__7__Stationary": {},
+    "lr1e5__7__Train": {},
+    "lr1e5__7__Unknown": {},
+    "lr3e5__21__Bicycle": {},
+    "lr3e5__21__Boat": {},
+    "lr3e5__21__Car": {},
+    "lr3e5__21__Glider": {},
+    "lr3e5__21__Helicopter": {},
+    "lr3e5__21__Hiker": {},
+    "lr3e5__21__Hot_Air_Balloon": {},
+    "lr3e5__21__Motorcycle": {},
+    "lr3e5__21__Quadcopter": {},
+    "lr3e5__21__Skydiver": {},
+    "lr3e5__21__Squad": {},
+    "lr3e5__21__Stationary": {},
+    "lr3e5__21__Train": {},
+    "lr3e5__21__Unknown": {},
+    "lr3e5__42__Bicycle": {},
+    "lr3e5__42__Boat": {},
+    "lr3e5__42__Car": {},
+    "lr3e5__42__Glider": {},
+    "lr3e5__42__Helicopter": {},
+    "lr3e5__42__Hiker": {},
+    "lr3e5__42__Hot_Air_Balloon": {},
+    "lr3e5__42__Motorcycle": {},
+    "lr3e5__42__Quadcopter": {},
+    "lr3e5__42__Skydiver": {},
+    "lr3e5__42__Squad": {},
+    "lr3e5__42__Stationary": {},
+    "lr3e5__42__Train": {},
+    "lr3e5__42__Unknown": {},
+    "lr3e5__7__Bicycle": {},
+    "lr3e5__7__Boat": {},
+    "lr3e5__7__Car": {},
+    "lr3e5__7__Glider": {},
+    "lr3e5__7__Helicopter": {},
+    "lr3e5__7__Hiker": {},
+    "lr3e5__7__Hot_Air_Balloon": {},
+    "lr3e5__7__Motorcycle": {},
+    "lr3e5__7__Quadcopter": {},
+    "lr3e5__7__Skydiver": {},
+    "lr3e5__7__Squad": {},
+    "lr3e5__7__Stationary": {},
+    "lr3e5__7__Train": {},
+    "lr3e5__7__Unknown": {},
+    "lr3e5_mix20__21__Bicycle": {
+      "category_draw": 275,
+      "universal_draw": 59
+    },
+    "lr3e5_mix20__21__Boat": {
+      "category_draw": 275,
+      "universal_draw": 59
+    },
+    "lr3e5_mix20__21__Car": {
+      "category_draw": 275,
+      "universal_draw": 59
+    },
+    "lr3e5_mix20__21__Glider": {
+      "category_draw": 275,
+      "universal_draw": 59
+    },
+    "lr3e5_mix20__21__Helicopter": {
+      "category_draw": 275,
+      "universal_draw": 59
+    },
+    "lr3e5_mix20__21__Hiker": {
+      "category_draw": 275,
+      "universal_draw": 59
+    },
+    "lr3e5_mix20__21__Hot_Air_Balloon": {
+      "category_draw": 275,
+      "universal_draw": 59
+    },
+    "lr3e5_mix20__21__Motorcycle": {
+      "category_draw": 275,
+      "universal_draw": 59
+    },
+    "lr3e5_mix20__21__Quadcopter": {
+      "category_draw": 275,
+      "universal_draw": 59
+    },
+    "lr3e5_mix20__21__Skydiver": {
+      "category_draw": 275,
+      "universal_draw": 59
+    },
+    "lr3e5_mix20__21__Squad": {
+      "category_draw": 275,
+      "universal_draw": 59
+    },
+    "lr3e5_mix20__21__Stationary": {
+      "category_draw": 275,
+      "universal_draw": 59
+    },
+    "lr3e5_mix20__21__Train": {
+      "category_draw": 275,
+      "universal_draw": 59
+    },
+    "lr3e5_mix20__21__Unknown": {
+      "category_draw": 275,
+      "universal_draw": 59
+    },
+    "lr3e5_mix20__42__Bicycle": {
+      "category_draw": 270,
+      "universal_draw": 64
+    },
+    "lr3e5_mix20__42__Boat": {
+      "category_draw": 270,
+      "universal_draw": 64
+    },
+    "lr3e5_mix20__42__Car": {
+      "category_draw": 270,
+      "universal_draw": 64
+    },
+    "lr3e5_mix20__42__Glider": {
+      "category_draw": 270,
+      "universal_draw": 64
+    },
+    "lr3e5_mix20__42__Helicopter": {
+      "category_draw": 270,
+      "universal_draw": 64
+    },
+    "lr3e5_mix20__42__Hiker": {
+      "category_draw": 270,
+      "universal_draw": 64
+    },
+    "lr3e5_mix20__42__Hot_Air_Balloon": {
+      "category_draw": 270,
+      "universal_draw": 64
+    },
+    "lr3e5_mix20__42__Motorcycle": {
+      "category_draw": 270,
+      "universal_draw": 64
+    },
+    "lr3e5_mix20__42__Quadcopter": {
+      "category_draw": 270,
+      "universal_draw": 64
+    },
+    "lr3e5_mix20__42__Skydiver": {
+      "category_draw": 270,
+      "universal_draw": 64
+    },
+    "lr3e5_mix20__42__Squad": {
+      "category_draw": 270,
+      "universal_draw": 64
+    },
+    "lr3e5_mix20__42__Stationary": {
+      "category_draw": 270,
+      "universal_draw": 64
+    },
+    "lr3e5_mix20__42__Train": {
+      "category_draw": 270,
+      "universal_draw": 64
+    },
+    "lr3e5_mix20__42__Unknown": {
+      "category_draw": 270,
+      "universal_draw": 64
+    },
+    "lr3e5_mix20__7__Bicycle": {
+      "category_draw": 260,
+      "universal_draw": 74
+    },
+    "lr3e5_mix20__7__Boat": {
+      "category_draw": 260,
+      "universal_draw": 74
+    },
+    "lr3e5_mix20__7__Car": {
+      "category_draw": 260,
+      "universal_draw": 74
+    },
+    "lr3e5_mix20__7__Glider": {
+      "category_draw": 260,
+      "universal_draw": 74
+    },
+    "lr3e5_mix20__7__Helicopter": {
+      "category_draw": 260,
+      "universal_draw": 74
+    },
+    "lr3e5_mix20__7__Hiker": {
+      "category_draw": 260,
+      "universal_draw": 74
+    },
+    "lr3e5_mix20__7__Hot_Air_Balloon": {
+      "category_draw": 260,
+      "universal_draw": 74
+    },
+    "lr3e5_mix20__7__Motorcycle": {
+      "category_draw": 260,
+      "universal_draw": 74
+    },
+    "lr3e5_mix20__7__Quadcopter": {
+      "category_draw": 260,
+      "universal_draw": 74
+    },
+    "lr3e5_mix20__7__Skydiver": {
+      "category_draw": 260,
+      "universal_draw": 74
+    },
+    "lr3e5_mix20__7__Squad": {
+      "category_draw": 260,
+      "universal_draw": 74
+    },
+    "lr3e5_mix20__7__Stationary": {
+      "category_draw": 260,
+      "universal_draw": 74
+    },
+    "lr3e5_mix20__7__Train": {
+      "category_draw": 260,
+      "universal_draw": 74
+    },
+    "lr3e5_mix20__7__Unknown": {
+      "category_draw": 260,
+      "universal_draw": 74
+    }
+  },
+  "evaluation_episodes": 41400,
+  "jobs": 126,
+  "limitations": [
+    "Same 89C development paths for matched comparisons; not independent confirmation.",
+    "Three fixed pilot seeds only; final candidates require all five seeds.",
+    "Original 60k epsilon decay retained. Optimizer state and fresh replay retained; lower LR and episode mixture tested.",
+    "20% universal draws can include the specialist category; not literal 20% other categories.",
+    "Completed jobs resumable; unfinished jobs restart."
+  ],
+  "output_sha256": {
+    "PILOT_EPISODES.csv": "c30e864e606c726b9b33df9e40d2fcdde5cefd49e3c972e2a59141520ddd2a3f",
+    "PROTOCOL.json": "e2c78876706a57aac2f1fada1a7e6be65cb068a8c3407eccd1b085235004d52d"
+  },
+  "pilot_seeds": [
+    7,
+    21,
+    42
+  ],
+  "protocol_sha256": "e2c78876706a57aac2f1fada1a7e6be65cb068a8c3407eccd1b085235004d52d",
+  "status": "STEP89D SPECIALIST PILOT PASS",
+  "test_arrays_opened": 0,
+  "test_metrics_opened": 0,
+  "training_decisions": 12600000,
+  "variants": {
+    "lr1e5": [
+      1e-05,
+      0.0
+    ],
+    "lr3e5": [
+      3e-05,
+      0.0
+    ],
+    "lr3e5_mix20": [
+      3e-05,
+      0.2
+    ]
+  }
+}

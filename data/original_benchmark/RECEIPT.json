@@ -1,0 +1,61 @@
+{
+  "status": "STEP86 STATISTICAL ANALYSIS PASS",
+  "source_sha256": "8ba3520e894caae0ef46702d76047d197b1e244be3493f589545828c6a905fae",
+  "input_sha256": {
+    "validation": {
+      "metrics": "d343d929b78a09ff926d39eaaa847de5cecbf4f18859357662b84c1059f9af2c",
+      "catalog": "872e71304c119d8ebf189cf869d1c2f840035dd51aa55ff26628c06b764e5ec4"
+    },
+    "test": {
+      "metrics": "fb2cbb5c71bef6cb31306b6dce4271f2f94209e132c0ed12331bb87ff7a71380",
+      "catalog": "4ad86d7bfcc2296151d46d3f9e7578acbcb7e65abff87b21734c3265ea895695"
+    }
+  },
+  "paths": 28000,
+  "episodes": 924000,
+  "primary": {
+    "metric": "within_3deg_pct",
+    "contrast": [
+      "Alignment25_recovery",
+      "Probe25_recovery"
+    ],
+    "effect_pp": 19.767471428571433,
+    "ci95_pp": [
+      19.423407738095243,
+      20.111801309523816
+    ],
+    "paths": 14000,
+    "categories": 14,
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261214,
+    "baseline_pct": 53.73590476190477,
+    "alignment_recovery_pct": 73.50337619047619,
+    "seed_effects_pp": {
+      "7": 16.612928571428572,
+      "21": 18.882428571428573,
+      "42": 23.8912619047619,
+      "101": 16.920738095238097,
+      "202": 22.53
+    },
+    "interpretation": "Conditional on five fixed training seeds; paired path bootstrap, equal category weights; no claim of training-seed population uncertainty."
+  },
+  "output_sha256": {
+    "FAMILY_SUMMARY.csv": "2e4a17a2240b8bf2c9af89a1ced26aa8d08f70d1f45269c2357290f5c045e2d2",
+    "MODEL_SEED_SUMMARY.csv": "109e5bdfd3859e629066f17d4523dceb78b1546548812a0bac757b19ba4fc260",
+    "PAIRED_CONTRASTS_DESCRIPTIVE.csv": "0855d63daa280c46ae0a3f6921ca96bf159009cc2693a810ec43d109687d1f70",
+    "PRIMARY_RESULT.json": "c8b9a5b3d611cf400ac8c438cdf5b505d5a4f47bc167e4c2af9c9ae20430bd98",
+    "VALIDATION_PATH_FAMILY_METRICS.csv": "590170fa0151ee7cbfdf04b32ebfdfb6ab139d692b4df1a60f0724fad6202257",
+    "TEST_PATH_FAMILY_METRICS.csv": "9acf273bd059634c7b0c32455a678b03ca419f6b02a5973ef2b826d46ed04a54"
+  },
+  "models_trained": 0,
+  "policy_evaluations": 0,
+  "trajectory_arrays_opened": 0,
+  "limitations": [
+    "Primary inference is conditional on five fixed trained seeds and one reset/sensor realization per path.",
+    "Other comparisons descriptive; no multiplicity-adjusted inference.",
+    "Expert uses true category; endpoint availability is not RF link availability.",
+    "p90_error_deg is mean of episode p90s, not pooled decision p90.",
+    "Seed spread is descriptive, not a confidence interval.",
+    "Synthetic trajectory distribution and feasibility constraints limit external validity."
+  ]
+}

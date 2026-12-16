@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\scriptsize, >=Stealth, node distance=0.18cm,
+  stage/.style={draw, rounded corners=2pt, align=left, text width=6.95cm, inner sep=2.5pt},
+  lbl/.style={font=\tiny, inner sep=1pt}]
+\node[stage, fill=gray!8] (gen) {\textbf{Generate} a seeded subtype: 900 s of 3-D motion at 0.1 s within its category's speed, acceleration and altitude limits};
+\node[stage, fill=gray!8, below=of gen] (place) {\textbf{Place} around the antenna: random bearing, distance and heading; altitude and speed unchanged};
+\node[stage, fill=blue!7, below=of place] (range) {\textbf{Range and elevation}: slant range 1--25 km and elevation $-5^\circ$ to $80^\circ$ throughout};
+\node[stage, fill=blue!7, below=of range] (rate) {\textbf{Angular rate}: azimuth $\le 2^\circ$/s and elevation $\le 1^\circ$/s along every segment};
+\node[stage, fill=blue!7, below=of rate] (wit) {\textbf{Witness}: a truth-aware tracker using the same 25 commands stays within $3^\circ$ at all 300 decisions from 9 start offsets};
+\node[stage, fill=orange!14, below=of wit] (acc) {\textbf{Accept}: first passing paths fill each subtype quota in seed order; arrays hashed};
+\draw[->] (gen) -- (place);
+\draw[->] (place) -- (range);
+\draw[->] (range) -- (rate);
+\draw[->] (rate) -- (wit);
+\draw[->] (wit) -- (acc);
+\coordinate (ret) at ([xshift=0.24cm]wit.east);
+\draw[gray] (range.east) -- (range.east -| ret);
+\draw[gray] (rate.east) -- (rate.east -| ret);
+\draw[->, gray] (wit.east) -- (ret) -- (place.east -| ret) -- (place.east);
+\node[lbl, text=gray, rotate=90, anchor=north] at ([xshift=0.02cm]ret |- rate.east) {fail: next placement (up to 16)};
+\end{tikzpicture}

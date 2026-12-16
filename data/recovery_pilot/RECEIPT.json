@@ -1,0 +1,23 @@
+{
+  "decisions": 6624000,
+  "elapsed_s": 124.28367529099341,
+  "episodes": 22080,
+  "limitations": [
+    "Development-only sample from previously observed validation split.",
+    "All universal weights fixed; new overlay is not a learned policy.",
+    "Relative trigger uses clipped RSSI and can be confounded by range changes; periodic probes consume actual decisions.",
+    "Classical controls get identical overlays, resetting partial classical probe state after interruption.",
+    "One sensor realization per path; all five original DQN seeds."
+  ],
+  "models_trained": 0,
+  "output_sha256": {
+    "PROTOCOL.json": "e125173bc498958ba10ee486128169423e5f045b85408804a06b5663ac8b09c1",
+    "RECOVERY_PILOT_EPISODES.csv": "27fca4be32ccc657fcc868223e065a7b42ae57cf926ba82c1f84dbfb2dd79495"
+  },
+  "paths": 920,
+  "protocol_sha256": "e125173bc498958ba10ee486128169423e5f045b85408804a06b5663ac8b09c1",
+  "status": "STEP89E1 RECOVERY PILOT PASS",
+  "test_arrays_opened": 0,
+  "test_metrics_opened": 0,
+  "train_arrays_opened": 0
+}

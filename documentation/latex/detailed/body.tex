@@ -1,0 +1,127 @@
+\section{Introduction}
+A directional antenna provides greater gain toward a transmitter at the expense of angular coverage. When the transmitter is moving and its position is not known, the antenna must infer how to steer from changes in received power. A change in power may come from pointing error, path loss, or measurement noise, so an increase in received signal strength does not uniquely identify the transmitter direction. Mechanical slew limits further restrict how quickly a correction can be applied.
+
+This project asks whether a DQN that sees only a short history of received signal strength (RSSI) and its own commands can steer better than a conventional probing controller. I build a simulation with a rate-limited two-axis antenna, a directional RF response, and 14 motion categories, and compare the two controllers on identical paths with identical actuators and loss-of-signal recovery. The goals are to raise pointing availability, limit motor travel, and test whether a policy specialized to the type of target helps when the operator knows what is being tracked. The controller never receives GPS, bearing, range, or category; the true target state is used only to initialize episodes, compute the training reward, and score results.
+
+\section{Related Work and Contribution}
+Classical trackers estimate the beam peak by perturbing the pointing direction and comparing received power, as in conical scanning \citep{skolnik}, or by extremum-seeking control \citep{ariyur}. Both spend motion on probing and assume that the target moves little between measurements.
+
+Deep reinforcement learning (RL) has been applied to beam selection and tracking in millimeter-wave links. \citet{zhou2022} train a DQN that chooses receive-beam directions along a railway to maximize received power, and \citet{koda2020} use deep RL to predict beam directions for a node on a swaying overhead wire from its past positions and velocities. These systems steer electronically within a fixed beam codebook, follow constrained motion, or observe position. Here the antenna is moved by rate-limited motors, observes only RSSI and its own commands, and must follow 14 motion types, including aircraft.
+
+Because the target state is hidden, the task is a partially observable Markov decision process (POMDP). I approximate the belief state with a short observation history, as DQN does with stacked Atari frames \citep{mnih}, rather than with a recurrent Q-network \citep{hausknecht}. The replay buffer and target network of DQN address the instability of Q-learning with nonlinear function approximation \citep{sutton}. A discrete-action method is used instead of a continuous-action actor--critic method such as DDPG \citep{lillicrap} so that the learned and classical controllers share exactly the same command set. Deep RL results also vary across training seeds \citep{henderson}, so I report path-level and seed-level uncertainty separately \citep{agarwal}.
+
+The contributions are (i) a shared mechanical and sensor interface for learned and classical controllers; (ii) a 63,000-trajectory synthetic benchmark with a separate fresh confirmation set; (iii) a study of targeted and category-specialized fine-tuning, including its stability and seed sensitivity; and (iv) a failure analysis that explains why gliders remain hard. The contribution is a carefully tested RL formulation of RSSI-only tracking, not a new RL algorithm.
+
+\newpage
+\section{Technical Approach}
+\begin{figure}[t]\centering\input{system_diagram}
+\caption{Closed-loop simulation. Every 3 s the controller sees only RSSI and its own recent commands; the true pointing error is used only for the training reward and for scoring.}\label{fig:system}\end{figure}
+\subsection{Target Geometry and RF Measurement}
+Let the target position relative to the antenna be $\mathbf{p}_t=(x_t,y_t,z_t)$, where $x$ is east, $y$ is north, and $z$ is vertical. Define $h_t=\sqrt{x_t^2+y_t^2}$ and $d_t=\|\mathbf p_t\|_2$. Azimuth is measured from the positive $x$ axis toward positive $y$; the true azimuth and elevation are
+\begin{align}
+\phi_t&=\operatorname{atan2}(y_t,x_t),\\
+\theta_t&=\operatorname{atan2}(z_t,h_t).
+\end{align}
+For commanded orientation $(\hat\phi_t,\hat\theta_t)$, the spherical pointing error $e_t$ (degrees) is the angle between the unit vectors toward the target and along the boresight. The received power in dBm follows a simplified link budget \citep{balanis}:
+\begin{align}
+P_t&=-65-20\log_{10}(d_t/1000)\\
+&\quad-\min\left(35,12(e_t/6)^2\right)+\eta_t,\nonumber\\
+\eta_t&\sim\mathcal N(0,1\ \mathrm{dB}^2).
+\end{align}
+The reference power is $-65$ dBm at 1 km, and the $6^\circ$ beamwidth gives 3 dB loss at $3^\circ$. The 35 dB cap is a simplified off-axis floor rather than a measured sidelobe pattern (Appendix Figure~\ref{fig:rfresponse}). The simulation omits multipath, blockage, interference, and transmitter attitude.
+
+\subsection{Mechanical and Observation Interfaces}
+The target advances every 0.1 s, and the controller makes one decision every 3 s. Azimuth and elevation slew limits are $2^\circ$/s and $1^\circ$/s, with elevation constrained to $[-5^\circ,80^\circ]$. The 25 actions are hold plus eight axis or diagonal directions at each of three paired magnitudes, $(1,0.5)$, $(3,1.5)$, and $(6,3)$ degrees (Appendix C), so diagonal moves pair azimuth and elevation at a fixed 2:1 ratio.
+
+Each observation frame contains the sine and cosine of antenna azimuth, normalized elevation, normalized RSSI $\clip((P_t+85)/25,-1,1)$, RSSI change $\clip(\Delta P_t/10,-1,1)$, and the previous azimuth and elevation commands scaled by 6 and 3 degrees. Four consecutive frames form a 28-dimensional input spanning nine seconds, which serves as the approximate belief state. At reset the antenna starts within $2^\circ$ azimuth and $1.5^\circ$ elevation of the target, so the benchmark tests tracking after acquisition.
+
+\subsection{Classical Comparator and Recovery}
+The adaptive probe-and-select controller tries positive and negative offsets along alternating axes, keeps the center as a candidate, and moves toward the highest measured RSSI. Its probe size depends on signal level: small above $-72$ dBm, medium between $-82$ and $-72$ dBm, and large below $-82$ dBm.
+
+All final controllers share one recovery rule. Two consecutive observations at the clipped RSSI floor ($\leq-109.99$ dBm) trigger a $+6^\circ$ azimuth sweep over elevation bands centered on the last strong-signal elevation, and the search stops when RSSI reaches $-106$ dBm.
+
+\subsection{Deep Q-Network and Reward}
+The Q-network has two hidden layers of 128 ReLU units and 25 outputs, and the deployed policy is greedy, $a_t=\arg\max_a Q_\theta(o_t,a)$. Training minimizes a Huber loss to the target
+\begin{equation}
+y_t=r_t+\gamma(1-b_t)\max_aQ_{\bar\theta}(o_{t+1},a),
+\end{equation}
+where $b_t$ marks terminal transitions and $\bar\theta$ is the target-network parameter vector \citep{mnih}. Q-learning is off-policy, so transitions collected under $\epsilon$-greedy exploration can be replayed to learn the greedy policy. Sampling from a 30,000-transition replay buffer breaks the correlation between consecutive decisions, and a target network copied every 1,000 decisions holds the regression target fixed between copies. The learning rate is $10^{-4}$, $\gamma=0.99$ (a horizon of about 100 decisions, or 5 minutes), and $\epsilon$ is annealed from 1.0 to 0.05 (Appendix A).
+
+Initial training uses a smooth RSSI reward with a movement penalty. Alignment-focused continuation uses the simulator's true pointing error during training only:
+\begin{align}
+r_t={}&0.55\exp[-(e_t/4)^2]+0.25\exp(-e_t/25)\nonumber\\
+&+0.45\ind(e_t\leq3)-0.003\left(|\Delta\hat\phi|+\frac{|\Delta\hat\theta|}{0.5}\right).
+\end{align}
+The terms reward the main beam, give a gradient far off target, reward the $3^\circ$ objective directly, and penalize motor movement. The reward is privileged, but the policy input is not: at deployment the DQN uses the same measurements as the classical controller.
+
+\section{Experimental Design}
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{training_and_seeds.pdf}
+\caption{Training stability and seed variation. (a) Development availability during fine-tuning at the base learning rate $10^{-4}$ from the alignment policy (460 development paths, five seeds); both specialist and balanced universal continuation collapse within 10k decisions. (b) Targeted continuation from the same parent (920 development paths, five seeds): $10^{-5}$ is stable, while $3\times10^{-5}$ with the aerial mix degrades; the dotted line marks the retained 100k checkpoint. (c) Fresh-confirmation availability of the retained models by training seed.}\label{fig:training}\end{figure*}
+\subsection{Bounded Motion and Eligibility}
+The motion library contains 46 subtypes of ground, surface, airborne, and unknown synthetic motion (Appendix D). Each episode lasts 900 s. Motion is generated independently of the controller, then rotated and translated horizontally while preserving altitude and speed. A path is accepted only if its slant range stays within 1--25 km and within the elevation limits, its required angular rates pass a continuous geometric check, and a reference controller that knows the true direction and uses the same 25 actions stays within $3^\circ$ at every decision from nine fixed starting offsets. Every accepted path is therefore trackable with these actuators. Powered fixed-wing aircraft are excluded because a flyby can exceed the slew limit (60 m/s crossing at 1 km demands $3.44^\circ$/s); gliders are a slower fixed-wing category.
+
+\subsection{Training and Selection}\label{sec:training}
+The original dataset has 28,000 training, 14,000 development, and 14,000 test trajectories with equal category quotas and non-overlapping seeds; all learning uses training trajectories only. Four DQN families are compared, each trained with five seeds (7, 21, 42, 101, 202). The \emph{original universal} policy (U0) is trained for 600,000 decisions with the smooth RSSI reward and then 1.5 million decisions with the alignment reward, at learning rate $10^{-4}$. The \emph{original specialists} (S0) fine-tune U0 on a single category for 300,000 decisions at the same rate and keep the final checkpoint. The \emph{revised universal} policy (U) continues U0 for 100,000 decisions at $10^{-5}$, drawing half of its episodes from gliders and balloons. The \emph{revised specialists} (S) fine-tune U on a single category at $10^{-5}$ or $3\times10^{-5}$, with pure or 20\% universal sampling, and keep the checkpoint (10k to 100k decisions) that performs best on development paths, the same for all seeds. The revision therefore changes the learning rate, the share of aerial targets, and how specialist checkpoints are chosen; the network, observations, reward, and actions are unchanged.
+
+The revision followed development evaluation, which showed poor glider and balloon tracking and unstable fine-tuning. At $10^{-4}$, both specialists and a budget-matched universal continuation collapsed within 10,000 decisions (Figure~\ref{fig:training}a), so narrowing the training distribution was not required for the collapse. A likely cause is that fine-tuning restarts with an empty replay buffer and renewed exploration, so the first updates fit a small, correlated sample at full step size. Lowering the learning rate to $10^{-5}$ removed the collapse (Figure~\ref{fig:training}b).
+
+Specialists reflect common practice: the operator usually knows what is being tracked (a road vehicle, a balloon launch, a drone) and can select the matching policy, as one selects a tracking mode. The universal policy receives no label and covers targets of unknown type.
+
+All 150 models, the recovery rule, and the analysis are frozen before the 7,000 confirmation paths (500 per category) are generated; no model selection uses these paths.
+
+\subsection{Metrics and Paired Analysis}
+For path $i$, availability is the percentage of decision endpoints with $e\leq3^\circ$:
+\begin{equation}
+A_i=\frac{100}{300}\sum_{k=1}^{300}\ind(e_{i,k}\leq3^\circ).
+\end{equation}
+Mean and 90th-percentile error, mean measured RSSI, and cumulative motor travel are also recorded. All controllers on a path share the initial reset and RF noise seed. The five DQN seeds are averaged within each path before differences are taken; the deterministic classical controller runs once. The prespecified primary contrast is revised specialist minus revised universal. A 10,000-replicate percentile bootstrap resamples paired paths within category/subtype strata \citep{bootstrap}. These intervals treat the five trained models as fixed, so I also report each contrast seed by seed.
+
+\section{Experimental Results}
+\subsection{Independent Confirmation}
+Table~\ref{tab:overall} summarizes the five controller families. The revised universal policy reaches 77.2\% availability and the specialists reach 79.7\%, compared with 53.5\% for the classical controller, with about 60\% less motor travel. Because a truth-informed reference holds every accepted path within $3^\circ$, the ceiling is close to 100\%; the universal policy closes about half of the gap between the classical controller and that ceiling. However, the universal policy's 90th-percentile error ($12.4^\circ$) is close to the classical value ($12.7^\circ$): it holds lock more often, but its losses of lock are as large. The specialists reduce this tail to $8.9^\circ$.
+\begin{table}[H]\centering\caption{Fresh confirmation on 7,000 paths. Availability (\%), mean and 90th-percentile error (deg), mean RSSI (dBm), motor travel (deg per episode). Model families are defined in Section~\ref{sec:training}.}\label{tab:overall}\small\input{overall_table}\end{table}
+
+Table~\ref{tab:contrasts} gives the paired contrasts. Every path-level interval excludes zero, and the gains over the classical controller hold for every training seed. The specialist-over-universal gain does not: it ranges from $-4.1$ to $+8.8$ points, favors the specialist for three of five seeds, and has a seed-level 95\% $t$-interval of $[-4.1, 9.0]$. The universal policy is the source of this variation (70.6--82.7\% across seeds, s.d.\ 5.1 points), whereas the specialists span 77.5--81.8\% (s.d.\ 1.6; Figure~\ref{fig:training}c). Specialization is therefore better supported as a way to reduce sensitivity to the training seed than as a reliable average gain.
+\begin{table}[H]\centering\caption{Paired availability contrasts (points). Path CI: stratified bootstrap 95\% interval with the five models fixed. Seeds: range across training seeds and the number of seeds favoring the first controller.}\label{tab:contrasts}\small\setlength{\tabcolsep}{4.2pt}\input{contrast_table}\end{table}
+
+
+
+\subsection{Category Dependence}
+Table~\ref{tab:categories} and Figure~\ref{fig:clusters} compare the controllers by category. The revised universal and specialist controllers beat the classical controller in 13 of 14 categories; glider is the exception. Specialists beat their universal parent in 12 of 14 categories, with glider and unknown slightly below it. Balloon tracking now beats the classical controller (59.5\% vs.\ 55.3\%; original 41.4\%), but 19\% of fresh balloon paths still lose more than 40 points to it.
+\begin{table}[H]\centering\caption{Fresh confirmation availability (\%) by category. Last column is specialist gain over universal (points).}\label{tab:categories}\small\input{category_table}\end{table}
+
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth,height=.235\textheight,keepaspectratio]{paired_clusters_three.pdf}
+\caption{Paired per-path differences on the 7,000 fresh confirmation paths (each dot is one path, five model seeds averaged; vertical jitter for visibility). Diamonds mark category means. Positive values favor the first-named controller. The third panel uses a narrower horizontal scale.}\label{fig:clusters}\end{figure*}
+
+
+\begin{table*}[t]\centering\caption{Observed limitations and proposed changes (Section~\ref{sec:improve}).}\label{tab:improve}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{p{0.36\textwidth}p{0.59\textwidth}}
+\toprule
+Observed limitation & Proposed change \\
+\midrule
+Sits $4$--$10^\circ$ off target; no recovery within 3.16 km & RSSI relative to a running peak; recovery trigger on a sustained drop from it \\
+Azimuth and elevation steps are coupled at 2:1 & Independent step sizes, or continuous actions with TD3 or SAC \\
+Only 9 s of history; longer stacks did not help & Recurrent Q-network \citep{hausknecht} or learned motion prediction \\
+Fine-tuning collapse; seed-to-seed variation & Reuse parent replay data; Double DQN \citep{vanhasselt}; seed ensembles \\
+Specialists need a known category & Infer the category from the RSSI and command history; fall back to universal \\
+Simulation only & Measured antenna patterns, multipath, blind acquisition, and field tests \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Failure Analysis: Why Gliders Remain Hard}
+Across all categories, the universal policy's advantage over the classical controller shrinks on development paths that come within 5 km of the antenna: hikers fall from $+31.8$ to $-2.8$ points and balloons from $+17.9$ to $-52.9$, while trains keep $+21.9$ (Appendix Table~\ref{tab:geometry}). Two mechanisms combine.
+
+\emph{Geometry and actuation.} Short range raises the angular rate the antenna must follow. Gliders are the fastest aerial category (median 29 m/s) and most often pass close (37\% of paths within 5 km, the highest share), so they demand the highest azimuth rates of any category. Availability falls with required rate for every controller (Figure~\ref{fig:rate}), and in the glider trace of Appendix Figure~\ref{fig:traces} every controller loses the target at the 1.6 km closest pass. Rate alone does not explain the DQN's deficit: the median glider peak rate is only $0.24^\circ$/s (12\% of the azimuth limit), and trains, nearly as fast and as close, keep a large DQN advantage at every rate.
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{rate_dependence.pdf}\caption{Development availability by the peak azimuth rate each path demands (final models); across the bins the median minimum range falls from about 19 to 2 km.}\label{fig:rate}\end{figure}
+
+\emph{Elevation and signal level.} What separates gliders from trains is elevation. A train stays near the horizon, so tracking it is mostly a one-axis problem; a glider climbs and descends (median elevation span $6.0^\circ$ versus $0.1^\circ$) while crossing the sky, and a diagonal command cannot pair a large azimuth step with a small elevation correction. The original universal policy moves elevation the wrong way in 56\% of its glider elevation commands (26\% for the classical controller). In the traces, both universal policies settle $4$--$10^\circ$ off target for minutes while RSSI stays between about $-85$ and $-100$ dBm, well above the $-110$ dBm recovery floor, whereas the classical controller keeps probing and repeatedly re-centers. The revised policy holds lock longer early on (68--80\% of the first five minutes versus 36--44\%) but then drifts off in the same way. With the capped beam loss, the noiseless floor cannot be reached within 3.16 km, so recovery never triggers at short range, and a fixed $-6$ dB offset improves glider tracking in a matched diagnostic, which suggests that the policy partly reads absolute RSSI as a sign of lock.
+
+Proximity alone does not explain the glider result. Reweighting every category to the same distribution of minimum range raises the glider gain on development paths from $-3.9$ to $+1.9$ points, and on paths that stay beyond 10 km it is $+15.8$ points, about half of the $+28$ to $+37$ points of every other category (Appendix Table~\ref{tab:geometry}). Gliders are the only category that combines all three conditions: high angular rate, frequent close passes, and sustained elevation change. Balloons share the elevation and short-range problems but move slowly; trains share speed and proximity but not elevation; skydivers change elevation but stay farther away. Consistent with this, moving 200 development gliders to a 10 km minimum horizontal standoff, without changing speed or altitude, cuts the peak azimuth rate from $1.73$ to $0.21^\circ$/s and reverses the deficit (49.8\% vs.\ 45.6\%, paired gain 4.1 points, interval excluding zero; Appendix Table~\ref{tab:glider}).
+The nominal glider result remains negative.
+
+\section{Proposed Improvements}\label{sec:improve}
+Each limitation found above suggests a specific change (Table~\ref{tab:improve}). None has been tested here; each would need the same training, selection, and confirmation protocol. The first two target the glider and close-range balloon failures and need only the universal policy to be retrained, so they are the natural next experiment.
+
+\section{Conclusion}
+A DQN that observes only RSSI and its own recent commands tracks a moving transmitter far better than a matched probing controller: on 7,000 fresh paths it raises $3^\circ$ availability from 53.5\% to 77.2\% with about 60\% less motor travel, and the gain holds for every training seed. Category specialists, which an operator can select when the target type is known, reach 79.7\% and are much less sensitive to the training seed, but their average gain over the universal policy is not reliable across seeds. Gliders remain below the classical controller at nominal range, which failure analysis links to fast, close passes that need coordinated two-axis motion and to RSSI that stays strong when the antenna is mispointed.

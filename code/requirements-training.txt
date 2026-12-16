@@ -1,0 +1,9 @@
+# Recorded original Mac benchmark: Python 3.11.18, numpy 2.4.6,
+# stable-baselines3 2.9.2, torch 2.15.0, gymnasium 1.3.0.
+# Exact original environment may need platform-specific package indexes.
+numpy==2.4.6
+stable-baselines3==2.9.2
+torch==2.15.0
+gymnasium==1.3.0
+pandas
+matplotlib

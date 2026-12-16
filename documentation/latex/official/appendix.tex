@@ -1,0 +1,94 @@
+\section*{Appendix A: Training Settings and Development Experiments}
+All models use Stable-Baselines3 DQN \citep{sb3}. Per-update TD loss and training return were not logged; convergence and stability were judged by evaluating saved checkpoints on development paths (Figure~\ref{fig:training}).
+\begin{center}
+\captionof{table}{DQN settings.}\label{tab:hyper}
+\small
+\begin{tabular}{ll}
+\toprule
+Setting & Value \\
+\midrule
+Q-network & Fully connected, $28\to128\to128\to25$, ReLU \\
+Optimizer and loss & Adam; Huber loss; gradient-norm clipping at 10 \\
+Learning rate & $10^{-4}$ initial training; $10^{-5}$ revised universal; $10^{-5}$ or $3\times10^{-5}$ revised specialists \\
+Replay buffer & 30,000 transitions; learning starts after 1,000 decisions \\
+Batch size; discount & 64; $\gamma=0.99$ \\
+Update schedule & One gradient step per 4 decisions; target network copied every 1,000 decisions \\
+Exploration & $\epsilon$ from 1.0 to 0.05 over the first 30\% of each initial stage; fine-tuning from 0.30 to 0.05 \\
+ & over 20\% (original specialists, targeted universal) or 60\% (revised specialists) of the budget \\
+Training budget & 600k RSSI-reward + 1.5M alignment-reward decisions per seed; +100k targeted continuation; \\
+ & specialists 300k (original) or at most 100k (revised) per category \\
+Seeds; episode & 7, 21, 42, 101, 202; 300 decisions of 3 s (900 s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\captionof{table}{Development experiments (development paths only; none used the confirmation paths).}\label{tab:devexp}
+\small
+\begin{tabular}{p{0.27\textwidth}p{0.45\textwidth}p{0.2\textwidth}}
+\toprule
+Change tested & Result & Decision \\
+\midrule
+Fine-tuning learning rate & $10^{-4}$: collapse from 75.4\% to 67.5--68.6\% within 10k decisions; $3\times10^{-5}$ with aerial mix: 72.5\% to 64.4\% by 300k; $10^{-5}$: stable at 75.5--77.1\% & $10^{-5}$ retained \\
+Aerial sampling mix vs.\ balanced & Aerial mix improved glider and balloon at 100k; balanced continuation was higher overall at 300k & Aerial mix retained \\
+Specialist sampling (3 pilot seeds) & 20\% universal mix reached 78.5\% vs.\ 75.3\% for the parent at 100k & Chosen per category \\
+Longer history (12 frames, 33 s) & No reliable improvement for both aerial categories & 4 frames kept \\
+RF power augmentation ($\pm6$ dB) & Worse aerial tracking & Rejected \\
+Aggressive periodic probing & Glider 17.3\% to 28.9\%, balloon 38.2\% to 50.2\%, but overall 72.5\% to 64.1\% & Rejected \\
+Fixed $-6$ dB RSSI offset (diagnostic) & Glider 27.6\% to 37.7\% on 40 paths; train tracking worse & Diagnostic only \\
+Motor commands 50\% larger (no retraining) & Overall 73.6\% to 65.3\% & Nominal motors kept \\
+RSSI reward, then alignment reward & Alignment continuation used for all final models; effect confounded with added training & Retained \\
+\bottomrule
+\end{tabular}
+\end{center}
+\section*{Appendix B: Additional Results}
+\begin{center}
+\begin{minipage}[t]{0.47\textwidth}\centering
+\captionof{table}{Fresh-confirmation availability (\%) by training seed (U0/S0: original; U/S: revised).}\label{tab:seeds}
+\small\input{seed_table}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\centering
+\captionof{table}{Glider operating-envelope experiment on 200 development gliders, availability (\%). Standoffs are minimum horizontal distances; ``slow'' runs the motion at 85\% speed.}\label{tab:glider}
+\small\input{glider_table}
+\end{minipage}
+\end{center}
+\begin{center}\begin{minipage}{\textwidth}\centering
+\captionof{table}{Category geometry on the 14,000 development paths (medians) and the universal policy's advantage over the classical controller, in points, by minimum range: under 5 km, at least 5 km, at least 10 km, and with every category reweighted to the same range distribution (matched).}\label{tab:geometry}
+\footnotesize\setlength{\tabcolsep}{3.6pt}\input{geometry_table}
+\end{minipage}\end{center}
+\begin{center}
+\includegraphics[width=\textwidth,height=0.56\textheight,keepaspectratio]{failure_traces.pdf}
+\captionof{figure}{Two development episodes. Top: pointing error of the original universal policy (U0, five seeds) and the classical controller, as recorded during development. Middle: the revised universal policy (U, five seeds), replayed from the saved models on the same trajectory and sensor-noise sequence; 9 of the 10 replays reproduce the recorded availability exactly (glider seed 202 gives 16.7\% instead of 25.0\%). Error is on a log scale with a dashed line at $3^\circ$. Bottom: measured RSSI for the median seed of each policy and the classical controller, with the $-110$ dBm floor (dashed) and target range (dotted, right axis). Titles give each controller's recorded availability on the path (seed means). Both DQN policies settle several degrees off target while RSSI stays well above the floor. The revised policy holds lock longer at the start and does not lose the balloon; at the glider's 1.6 km closest pass every controller loses the target.}\label{fig:traces}
+\end{center}
+\clearpage
+\section*{Appendix C: Steering Commands and RF Response}
+At each 3~s decision, the controller selects one relative azimuth/elevation command. There are eight directions at each of three scales and one hold command. The diagram plots the actual command coordinates, rather than equal-radius arrows. The elevation axis is expanded by a factor of two relative to azimuth to make the discrete structure easier to read.
+\begin{center}
+\input{action_space}
+\captionof{figure}{The 25 discrete steering commands. Each marker represents one action, with the open center marker denoting hold. The dashed guides connect commands of the same scale.}\label{fig:actions_appendix}
+\end{center}
+\vspace{4pt}
+Figure~\ref{fig:rfresponse} shows the received-power model of Section~3.1 at three ranges.
+\begin{center}
+\includegraphics[width=0.5\textwidth]{rf_response.pdf}
+\captionof{figure}{Noiseless RSSI against pointing error at three ranges. The 35 dB cap means a nearby, badly mispointed transmitter can stay above the $-110$ dBm observation floor (dashed).}\label{fig:rfresponse}
+\end{center}
+\clearpage
+\section*{Appendix D: Motion-Category Descriptor Table}
+Speeds are the maxima observed over the 14,000 development trajectories, not real-world vehicle limits.
+\begingroup
+\small\setlength{\tabcolsep}{4pt}
+\input{taxonomy_longtable}
+\endgroup
+\clearpage
+\section*{Appendix E: Path Atlas (1 of 2)}
+Three development paths per category, chosen without reference to scores and regenerated from their recorded seeds. The regenerated geometry matches the recorded values numerically (4 of 42 arrays match byte for byte); these are illustrations, not the frozen arrays.
+\begin{center}
+\includegraphics[width=\textwidth,height=.79\textheight,keepaspectratio]{motion_atlas_1.pdf}
+\captionof{figure}{Representative motion trajectories for the first seven categories.}\label{fig:atlas1}
+\end{center}
+\clearpage
+\section*{Appendix F: Path Atlas (2 of 2)}
+\begin{center}
+\includegraphics[width=\textwidth,height=.84\textheight,keepaspectratio]{motion_atlas_2.pdf}
+\captionof{figure}{Representative motion trajectories for the remaining seven categories.}\label{fig:atlas2}
+\end{center}

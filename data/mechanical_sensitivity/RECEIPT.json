@@ -1,0 +1,25 @@
+{
+  "decisions": 3450000,
+  "elapsed_s": 74.47942637500819,
+  "episodes": 11500,
+  "limitations": [
+    "Development only, original full validation already observed.",
+    "Counterfactuals are not production data; may exceed original 25km or other geometry bounds.",
+    "Standoff translates entire path without changing speed, only if closest range <2km. Translation direction chosen from a finite grid, not exact minimum translation.",
+    "Horizontal85pct retimes horizontal coordinates only; altitude unchanged and actual RF recomputed.",
+    "Faster motors change all action magnitudes, not just speed; classical probe/recovery action mapping updated, original policy thresholds and sensor normalization retained. Actual previous-command observations clip at nominal limits. Endpoint simulation, not continuous-time hardware verification.",
+    "Only selected existing universal parent and classical evaluated in sensitivity arms. No new RF-robust training."
+  ],
+  "models_trained": 0,
+  "output_sha256": {
+    "MECHANICAL_EPISODES.csv": "fae8a3bf5c7e907ab20901a856762733c9f4fdd2104a92498d5722b7eb7d6e9f",
+    "MECHANICAL_SUMMARY.csv": "1afe11d3c4f1372d7751c7f170a61ea950878b107b835f79cd9038e3d984016e",
+    "PROTOCOL.json": "d0f2e37cc8604e42467cf7eb3aba71a124f2ccfbe133182daf754807d65f2cee"
+  },
+  "paths": 230,
+  "protocol_sha256": "d0f2e37cc8604e42467cf7eb3aba71a124f2ccfbe133182daf754807d65f2cee",
+  "status": "STEP89E4 DIAGNOSTIC PASS",
+  "test_arrays_opened": 0,
+  "test_metrics_opened": 0,
+  "train_arrays_opened": 0
+}

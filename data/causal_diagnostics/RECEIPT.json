@@ -1,0 +1,24 @@
+{
+  "decisions": 5082000,
+  "elapsed_s": 106.27964254101971,
+  "episodes": 16940,
+  "limitations": [
+    "Counterfactual geometry can fall outside production operating envelope; never included in formal evaluation.",
+    "RF distance replay is simulator-only intervention, not a controller feature.",
+    "Same development paths previously evaluated; no independent claims.",
+    "Action space unchanged."
+  ],
+  "models_trained": 0,
+  "original_metric_parity_episodes": 2310,
+  "output_sha256": {
+    "COUNTERFACTUAL_EPISODES.csv": "37394afdd5d54ce46e236440601a0bc0e0a40980dfc62d109bbbe6a8cad1709a",
+    "COUNTERFACTUAL_SUMMARY.csv": "0d1135175202e08354d719a40396e570f1d1fba79e21424c9ac098829b9954d7",
+    "PROTOCOL.json": "92618f2472277dc7286d0aa1488595cf07e2e714e8856391bc9ddefeb8cc7086"
+  },
+  "paths": 110,
+  "protocol_sha256": "92618f2472277dc7286d0aa1488595cf07e2e714e8856391bc9ddefeb8cc7086",
+  "status": "STEP89E2B DIAGNOSTIC PASS",
+  "test_arrays_opened": 0,
+  "test_metrics_opened": 0,
+  "train_arrays_opened": 0
+}
